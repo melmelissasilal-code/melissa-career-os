@@ -1,0 +1,2 @@
+# Only required for ATS input in PDF. Core + tests use Python 3.12 standard library.
+pypdf>=5,<7

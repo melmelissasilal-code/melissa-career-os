@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+.env.*
+*.zip
+.DS_Store
+Thumbs.db
+desktop.ini
+02_CURRICULO_CAMALEAO/
+06_SALA_DE_GUERRA_DAS_VAGAS/
