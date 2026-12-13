@@ -1,11 +1,19 @@
 window.CAREER_DATA = {
   "autopsias": [
     {
+      "processo_id": 7,
+      "status": "pendente"
+    },
+    {
       "processo_id": 8,
       "status": "em_revisao"
     },
     {
       "processo_id": 21,
+      "status": "pendente"
+    },
+    {
+      "processo_id": 29,
       "status": "pendente"
     },
     {
@@ -173,9 +181,61 @@ window.CAREER_DATA = {
       "campo": "curriculo_usado",
       "motivo": "Anexo ausente ou sem autorização de divulgação.",
       "processo_id": 36
+    },
+    {
+      "campo": "curriculo_usado",
+      "motivo": "Anexo ausente ou sem autorização de divulgação.",
+      "processo_id": 37
+    },
+    {
+      "campo": "curriculo_usado",
+      "motivo": "Anexo ausente ou sem autorização de divulgação.",
+      "processo_id": 38
+    },
+    {
+      "campo": "curriculo_usado",
+      "motivo": "Anexo ausente ou sem autorização de divulgação.",
+      "processo_id": 39
+    },
+    {
+      "campo": "curriculo_usado",
+      "motivo": "Anexo ausente ou sem autorização de divulgação.",
+      "processo_id": 40
+    },
+    {
+      "campo": "curriculo_usado",
+      "motivo": "Anexo ausente ou sem autorização de divulgação.",
+      "processo_id": 41
     }
   ],
-  "cases_antes_do_case": [],
+  "cases_antes_do_case": [
+    {
+      "artefato_path": "06_SALA_DE_GUERRA_DAS_VAGAS/PROCESSOS_ATIVOS/00026-casa-dos-ventos-estagio-2027/prototipo_3d_ventoseguro_sso.html",
+      "fontes_json": "[\"06_SALA_DE_GUERRA_DAS_VAGAS/PROCESSOS_ATIVOS/00026-casa-dos-ventos-estagio-2027/prototipo_3d_ventoseguro_sso.html\"]",
+      "hipotese": "Um protótipo visual interativo de monitoramento SSO em parques eólicos comunica valor operacional mais rápido que apenas respostas verbais.",
+      "id": 1,
+      "natureza_dados": "sinteticos",
+      "problema": "Demonstrar proatividade técnica e domínio de indicadores de Segurança do Trabalho (SSO) antes da entrevista na Casa dos Ventos.",
+      "processo_id": 26,
+      "resultado_esperado": "Diferenciação técnica na etapa com gestor.",
+      "resultado_observado": "Apresentado na entrevista 1:1 com Garcez Araujo (24/11/2026).",
+      "status": "aprovado",
+      "titulo": "Protótipo 3D VentoSeguro SSO"
+    },
+    {
+      "artefato_path": "06_SALA_DE_GUERRA_DAS_VAGAS/PROCESSOS_ATIVOS/2026-10_CDPEERS_GROUP_PROGRAMA_DE_ESTAGIO/gerador_one_pager.py",
+      "fontes_json": "[\"06_SALA_DE_GUERRA_DAS_VAGAS/PROCESSOS_ATIVOS/2026-10_CDPEERS_GROUP_PROGRAMA_DE_ESTAGIO/gerador_one_pager.py\"]",
+      "hipotese": "Automatizar a geração de one-pager estruturado reduz tempo de formatação e eleva clareza visual.",
+      "id": 2,
+      "natureza_dados": "publicos",
+      "problema": "Padronizar e acelerar a entrega de sínteses executivas de case na dinâmica em grupo da Peers Group (CDPeers).",
+      "processo_id": 24,
+      "resultado_esperado": "Entrega executiva em tempo reduzido.",
+      "resultado_observado": "Gerador funcional pronto para dinâmica da 2ª fase.",
+      "status": "aprovado",
+      "titulo": "Gerador Automatizado de One-Pager Estratégico"
+    }
+  ],
   "checklists_etapa": [
     {
       "concluidos": 0,
@@ -355,6 +415,31 @@ window.CAREER_DATA = {
     {
       "concluidos": 0,
       "processo_id": 36,
+      "total": 0
+    },
+    {
+      "concluidos": 0,
+      "processo_id": 37,
+      "total": 0
+    },
+    {
+      "concluidos": 0,
+      "processo_id": 38,
+      "total": 0
+    },
+    {
+      "concluidos": 0,
+      "processo_id": 39,
+      "total": 0
+    },
+    {
+      "concluidos": 0,
+      "processo_id": 40,
+      "total": 0
+    },
+    {
+      "concluidos": 0,
+      "processo_id": 41,
       "total": 0
     }
   ],
@@ -759,7 +844,7 @@ window.CAREER_DATA = {
       "competencias_secundarias": "Gamificação, Gestão de Mudança, Comunicação",
       "id": 1,
       "instituicao_origem": "Dragão do Mar",
-      "resultado": "Comitês criados e site com pontuação por atividades desenvolvido. Não há percentual de aumento de assiduidade confirmado.",
+      "resultado": "Comitês criados e site com pontuação por atividades desenvolvido. Não há percentual de aumento de assiduidade confirmado. Ao todo, foram realizados 20 eventos com 329 participantes, culminando no Prêmio Nacional Calouro do Semestre (SFLB, Out/2026).",
       "situacao": "Organização das atividades e dos comitês do Dragão do Mar.",
       "tarefa": "Estruturar os comitês e um mecanismo de pontuação para as atividades dos participantes.",
       "titulo": "Criação de comitês e site gamificado no Dragão do Mar"
@@ -919,10 +1004,58 @@ window.CAREER_DATA = {
       "situacao": "Participação na competição global feminina Codificadas Season II (TCS), enfrentando problemas complexos de otimização NP-hard.",
       "tarefa": "Desenvolver algoritmos que encontrassem soluções quase ótimas dentro do limite rígido de 2.0 segundos do Codeforces.",
       "titulo": "Otimização Heurística com Simulated Annealing na TCS Codificadas"
+    },
+    {
+      "acao": "Estruturei o desdobramento do escopo em blocos paralelos, defini checkpoints objetivos entre as frentes e consolidei a narrativa executiva do projeto Nestlé ICE CLUB & ICE POINT.",
+      "areas_relevantes": "Corporate & Estratégia, Produtos & Inovação, Gestão de Projetos",
+      "competencia_principal": "Liderança",
+      "competencias_secundarias": "Comunicação & Negociação, Gestão sob Escassez & Ownership",
+      "id": 15,
+      "instituicao_origem": "Nestlé Campus Challenge 2026",
+      "resultado": "Entrega completa e integrada dentro do prazo oficial da competição, exercitando coordenação multidisciplinar e tomada de decisão em equipe grande.",
+      "situacao": "No Nestlé Campus Challenge 2026 (mais de 5 mil inscritos no Brasil), liderei como capitã a equipe 'Grão na Prática' com 9 estudantes de forma totalmente remota.",
+      "tarefa": "Alinhar 5 frentes diferentes (Negócios, Design, Marketing, Tecnologia e Dados & Insights) para entregar uma proposta viável e coesa dentro do prazo do desafio.",
+      "titulo": "Liderança Multidisciplinar Remota — Capitã de 9 Integrantes no Nestlé Campus Challenge 2026"
+    },
+    {
+      "acao": "Projetei o Sócrates-Ed com prompts XML estruturados (P.C.T.R.F.), travas pedagógicas de condução socrática e validação de todos os gabaritos na HP 12C e no Excel.",
+      "areas_relevantes": "Produtos & Inovação, BI & Dados, Educação & IA",
+      "competencia_principal": "Inteligência de Dados & IA",
+      "competencias_secundarias": "Rigor Analítico & Excel, Ética & Governança",
+      "id": 16,
+      "instituicao_origem": "UFC — Cátedra Luíza de Teodoro",
+      "resultado": "Submissão de dossiê técnico de 19 páginas em 29/11/2026, alcançando nota 9,7/10 na auditoria técnica cega.",
+      "situacao": "No Edital nº 1/2026 do Prêmio IA e Formação Universitária da UFC (Cátedra Luíza de Teodoro), alunos frequentemente usavam IA apenas para copiar respostas prontas em Matemática Financeira.",
+      "tarefa": "Criar um tutor inteligente que estimulasse o raciocínio do estudante sem entregar a resposta pronta e sem cometer erros de cálculo.",
+      "titulo": "Engenharia de Prompt Ética e Auditoria Acadêmica — Sócrates-Ed (Prêmio IA UFC 2026)"
+    },
+    {
+      "acao": "Desenvolvi a plataforma em React, TypeScript, Tailwind e Supabase com módulos PWA (/caixa, /gestao), regras parametrizadas de comissão (50% escovas, 30% químicas, 0% reposição cabelo) e controle de estoque.",
+      "areas_relevantes": "Produtos & Inovação, Finanças Corporativas, BI & Dados",
+      "competencia_principal": "Inteligência de Dados & IA",
+      "competencias_secundarias": "Rigor Analítico & Excel, Gestão sob Escassez & Ownership",
+      "id": 17,
+      "instituicao_origem": "Salão Ginnas / Melsi Digital",
+      "resultado": "Sistema colocado em produção real com fechamento semanal de repasses automatizado, CRM estruturado (24 clientes) e DRE operacional.",
+      "situacao": "Um salão de beleza real operava com controles manuais de caixa, estoque e comissões variáveis por tipo de serviço, gerando retrabalho no fechamento semanal.",
+      "tarefa": "Construir uma aplicação web simples de usar no celular que automatizasse o cálculo de repasses e gerasse visão clara de resultado (DRE).",
+      "titulo": "Desenvolvimento Full-Stack de Mini-ERP, Comissionamento e DRE em Produção (Salão Ginnas)"
+    },
+    {
+      "acao": "Organizei cronograma rigoroso de documentação entre CIEE, empresa e UFC, formalizando rescisão e homologando o novo Termo de Compromisso (nº 79981519) antes do recesso universitário.",
+      "areas_relevantes": "Corporate & Estratégia, RH & Gestão de Pessoas, Operações",
+      "competencia_principal": "Comunicação & Negociação",
+      "competencias_secundarias": "Ética & Governança, Gestão sob Escassez & Ownership",
+      "id": 18,
+      "instituicao_origem": "The Coca-Cola Company",
+      "resultado": "TCE homologado no SIGAA com início confirmado para 11/01/2027 em Franchise Operations na Recofarma / The Coca-Cola Company.",
+      "situacao": "Após 10 meses de estágio em Gestão de Pessoas no Banco do Nordeste e uma breve transição (< 1 mês) no setor comercial, fui aprovada para o Programa Coca-Cola Fresh Minds (Franchise Operations).",
+      "tarefa": "Conduzir a transição contratual de forma ética e cumprir todos os trâmites acadêmicos (rescisão no SIGAA e novo TCE) sem prejudicar prazos ou entregas.",
+      "titulo": "Conquista do Programa Fresh Minds (The Coca-Cola Company) e Transição Estruturada de Carreira"
     }
   ],
   "meta": {
-    "build_id": "d118871b1eded22bed9a7c15211676541741e3063f142f99acd5ec827f5d2d35",
+    "build_id": "af39ed193a4f2220cc2ca5f2a235ba258087212dabac44c01f3f248c1b0fa131",
     "fonte": "SQLite + Markdown canônicos; revisão factual por hash",
     "schema_version": "2.0",
     "timezone": "America/Sao_Paulo"
@@ -936,7 +1069,7 @@ window.CAREER_DATA = {
     "linkedin_url": "https://linkedin.com/in/melissamelsilv",
     "localizacao": "Fortaleza, Ceará, Brasil",
     "nome": "Melissa da Silva Almeida",
-    "portfolio_url": null,
+    "portfolio_url": "https://melmelissasilal-code.github.io/melissa-career-os/portfolio.html",
     "resumo_profissional": "Estudante de Administração na UFC (4º semestre concluído, IRA 7,57, turno noturno com disponibilidade diurna integral; ingressante em Jan/2027 no Programa Fresh Minds — Franchise da The Coca-Cola Company). Ex-estagiária em Gestão de Pessoas no Banco do Nordeste (+7.000 colaboradores, Jan–Nov/2026), atuando em DEI, conciliação analítica (Wellhub 4.480 registros), People Analytics e eventos via PPAs, além de passagem breve (< 1 mês) em estágio comercial no Mundo das Permutas. Co-fundadora e Presidente do Dragão do Mar (30+ voluntários) e Analista na Ceará Finance. Inglês Avançado (C1).",
     "semestre": "4º Semestre Concluído",
     "turno": "Noturno"
@@ -1048,18 +1181,18 @@ window.CAREER_DATA = {
       "area": "Comercial / Vendas B2B & Parcerias",
       "autopsia_status": "pendente",
       "cargo_vaga": "Estágio Comercial",
-      "categoria": "contratado",
+      "categoria": "encerrado",
       "curriculo_usado": null,
       "data_candidatura": "2026-09-18",
       "dossie_usado": null,
       "empresa": "Mundo das Permutas",
-      "etapa_atual": "Contratada / estágio em andamento",
+      "etapa_atual": "Rescisão homologada na UFC (08/12/2026); aguardando via assinada pela empresa",
       "fim_evento": null,
       "id": 7,
       "inicio_evento": null,
       "prazo_iso": null,
       "proximo_prazo": null,
-      "status": "Estágio ativo"
+      "status": "Encerrado"
     },
     {
       "area": "Administrativo / Financeiro / Faturamento",
@@ -1376,13 +1509,13 @@ window.CAREER_DATA = {
       "data_candidatura": "2026-08-31",
       "dossie_usado": null,
       "empresa": "Casa dos Ventos",
-      "etapa_atual": "Entrevista 1:1 com Garcez Araujo (Coordenador de Segurança do Trabalho) + Apresentação Case SSO — 24/11/2026 17h00–17h30 (Google Meet)",
+      "etapa_atual": "Entrevista 1:1 com Gestor SSO concluída (24/11/2026); aguardando devolutiva",
       "fim_evento": "2026-11-18T14:30:00-03:00",
       "id": 26,
       "inicio_evento": "2026-11-18T13:00:00-03:00",
       "prazo_iso": "2026-11-24T17:00:00-03:00",
       "proximo_prazo": "2026-11-24 17:00",
-      "status": "Entrevista Agendada (Gestor SSO)"
+      "status": "Em Andamento"
     },
     {
       "area": "Negócios / Processos / Dados & IA",
@@ -1405,35 +1538,35 @@ window.CAREER_DATA = {
       "area": "Franchise Operations / Market Development",
       "autopsia_status": "pendente",
       "cargo_vaga": "Programa de Estágio Coca-Cola Fresh Minds 2026 — Estágio em Franchise (Operações)",
-      "categoria": "ativo",
+      "categoria": "contratado",
       "curriculo_usado": null,
       "data_candidatura": "2026-06-01",
       "dossie_usado": null,
       "empresa": "The Coca-Cola Company (Coca-Cola Brasil)",
-      "etapa_atual": "Entrevista individual com gestor de Franchise (Teams, 15h05–15h35)",
+      "etapa_atual": "TCE nº 79981519 homologado no SIGAA; início 11/01/2027 (Franchise Operations, gestor Eduardo Shalders); pendência urgente: assinar Formulário Estágio Supervisionado no Gov.br até 14/12 e protocolar até 18/12/2026",
       "fim_evento": null,
       "id": 28,
       "inicio_evento": null,
-      "prazo_iso": "2026-11-13T15:05:00-03:00",
-      "proximo_prazo": "2026-11-13 15:05",
-      "status": "Em Andamento (Entrevista Agendada)"
+      "prazo_iso": "2026-12-18T23:59:59-03:00",
+      "proximo_prazo": "2026-12-18",
+      "status": "Contratada / TCE Homologado"
     },
     {
       "area": "Suprimentos / Compras / Operações",
       "autopsia_status": "pendente",
       "cargo_vaga": "Pessoa Estagiária em Suprimentos Corporativos",
-      "categoria": "ativo",
+      "categoria": "encerrado",
       "curriculo_usado": null,
       "data_candidatura": null,
       "dossie_usado": null,
       "empresa": "Pague Menos",
-      "etapa_atual": "Etapa 1/5 concluída na Gupy (Currículo); aguardando Entrevista Atração & Seleção",
+      "etapa_atual": "Candidatura declinada pela titular (opção por Coca-Cola Fresh Minds)",
       "fim_evento": null,
       "id": 29,
       "inicio_evento": null,
       "prazo_iso": "2026-11-24T23:59:59-03:00",
       "proximo_prazo": "2026-11-24",
-      "status": "Candidatura Submetida"
+      "status": "Encerrado"
     },
     {
       "area": "Recursos Humanos e Gestão de Pessoas",
@@ -1553,6 +1686,91 @@ window.CAREER_DATA = {
       "prazo_iso": null,
       "proximo_prazo": null,
       "status": "Encerrado"
+    },
+    {
+      "area": "Corporate & Estratégia",
+      "autopsia_status": "pendente",
+      "cargo_vaga": "Estágio Summer Job 2027",
+      "categoria": "ativo",
+      "curriculo_usado": null,
+      "data_candidatura": "2026-12-04",
+      "dossie_usado": null,
+      "empresa": "Vivo (Telefônica Brasil)",
+      "etapa_atual": "Realizar Teste MAPA na Gupy",
+      "fim_evento": null,
+      "id": 37,
+      "inicio_evento": null,
+      "prazo_iso": "2027-03-31T23:59:59-03:00",
+      "proximo_prazo": "2027-03-31",
+      "status": "Inscrita"
+    },
+    {
+      "area": "Pesquisa & Dados",
+      "autopsia_status": "pendente",
+      "cargo_vaga": "Assistente / Aplicador de Pesquisa (Vidas em Jogo)",
+      "categoria": "ativo",
+      "curriculo_usado": null,
+      "data_candidatura": "2026-12-12",
+      "dossie_usado": null,
+      "empresa": "Observatório das Favelas / Instituto Favelar",
+      "etapa_atual": "Inscrição enviada Assistente; acompanhando Aplicador de Pesquisa",
+      "fim_evento": null,
+      "id": 38,
+      "inicio_evento": null,
+      "prazo_iso": "2026-12-20T23:59:59-03:00",
+      "proximo_prazo": "2026-12-20",
+      "status": "Candidatura Submetida"
+    },
+    {
+      "area": "Pesquisa & Extensão",
+      "autopsia_status": "pendente",
+      "cargo_vaga": "Bolsa Edital 01/2026 (CMP/UFC)",
+      "categoria": "ativo",
+      "curriculo_usado": null,
+      "data_candidatura": "2026-12-12",
+      "dossie_usado": null,
+      "empresa": "UFC — Cátedra Maria da Penha",
+      "etapa_atual": "Carta e Ensaio prontos; anexar Histórico SIGAA + Lattes e confirmar acúmulo com TCE",
+      "fim_evento": null,
+      "id": 39,
+      "inicio_evento": null,
+      "prazo_iso": "2027-01-11T23:59:59-03:00",
+      "proximo_prazo": "2027-01-11",
+      "status": "Em Candidatura"
+    },
+    {
+      "area": "Finanças",
+      "autopsia_status": "pendente",
+      "cargo_vaga": "Analista Financeiro Júnior",
+      "categoria": "ativo",
+      "curriculo_usado": null,
+      "data_candidatura": "2026-12-13",
+      "dossie_usado": null,
+      "empresa": "Evoé Gestão e RH",
+      "etapa_atual": "Currículo cirúrgico e Teste DISC (Conformidade) concluídos",
+      "fim_evento": null,
+      "id": 40,
+      "inicio_evento": null,
+      "prazo_iso": null,
+      "proximo_prazo": "",
+      "status": "Candidatura Submetida"
+    },
+    {
+      "area": "Comercial & Vendas",
+      "autopsia_status": "pendente",
+      "cargo_vaga": "Estagiário Gerencial em Vendas (R000155069)",
+      "categoria": "ativo",
+      "curriculo_usado": null,
+      "data_candidatura": "2026-12-11",
+      "dossie_usado": null,
+      "empresa": "P&G (Procter & Gamble)",
+      "etapa_atual": "Pendente autenticação no portal Workday",
+      "fim_evento": null,
+      "id": 41,
+      "inicio_evento": null,
+      "prazo_iso": null,
+      "proximo_prazo": "",
+      "status": "Em Candidatura"
     }
   ],
   "projetos": [
@@ -1563,7 +1781,7 @@ window.CAREER_DATA = {
       "ferramentas_utilizadas": "Site próprio; gamificação por atividades",
       "id": 1,
       "organizacao": "Dragão do Mar / SFLB",
-      "resultados_impacto": "Comitês criados e site gamificado desenvolvido. Efeitos sobre frequência, engajamento e quantidade de entregas não foram quantificados nesta confirmação.",
+      "resultados_impacto": "Comitês criados e site gamificado desenvolvido. Efeitos sobre frequência, engajamento e quantidade de entregas não foram quantificados nesta confirmação. 20 eventos realizados com 329 participantes, Prêmio Nacional Calouro do Semestre (SFLB, Out/2026) e estruturação do Dragão AI Experience (11/03/2027, 307 lugares FEAAC/UFC).",
       "solucao": "Comitês e site com pontuação por atividades, incluindo artigos, eventos e processos seletivos. Não foi utilizado Notion para essa gamificação.",
       "tipo_projeto": "Liderança e Estratégia",
       "titulo": "Governança e Reestruturação Operacional do Dragão do Mar"
@@ -1747,6 +1965,78 @@ window.CAREER_DATA = {
       "solucao": "Construção em Next.js 15, React 19, TypeScript, Tailwind CSS, banco PostgreSQL gerenciado pelo Supabase com Row-Level Security (RLS) e Prisma ORM.",
       "tipo_projeto": "Engenharia de Software Fullstack e Banco de Dados",
       "titulo": "Portal Web Institucional Fullstack do Dragão do Mar"
+    },
+    {
+      "confidencialidade": "Público",
+      "desafio": "Evitar respostas diretas superficiais por IA e garantir rigor matemático e pedagógico em cálculos financeiros universitários.",
+      "descricao": "Projeto acadêmico de tutoria socrática baseada em IA generativa aplicada ao ensino de Matemática Financeira na graduação em Administração (Edital nº 1/2026 — Categoria II).",
+      "ferramentas_utilizadas": "Engenharia de Prompt (XML), Matemática Financeira, HP 12C, Excel, IA Generativa",
+      "id": 17,
+      "organizacao": "Universidade Federal do Ceará (UFC) — Cátedra Luíza de Teodoro",
+      "resultados_impacto": "Submissão concluída em 29/11/2026 (19 páginas documentadas); nota 9,7/10 em auditoria técnica cega.",
+      "solucao": "Arquitetura de prompts estruturados em XML (framework P.C.T.R.F.) com persona socrática, passo a passo guiado e gabaritos auditados na HP 12C e Excel.",
+      "tipo_projeto": "Público",
+      "titulo": "Sócrates-Ed na Matemática Financeira (Prêmio IA e Formação Universitária — UFC 2026)"
+    },
+    {
+      "confidencialidade": "Público",
+      "desafio": "Substituir controles manuais dispersos por um fluxo único com regras distintas de comissão e fechamento semanal de repasses.",
+      "descricao": "Plataforma web completa e 3 módulos PWA em produção para gestão de salão de beleza, agendamento, frente de caixa, estoque home-care e demonstrativo financeiro (DRE).",
+      "ferramentas_utilizadas": "React, TypeScript, Tailwind CSS, Supabase, PWA, Gestão Financeira / DRE",
+      "id": 18,
+      "organizacao": "Salão Ginnas (Projeto Autônomo / Melsi Digital)",
+      "resultados_impacto": "Sistema em produção com gestão semanal de repasses, controle de estoque e CRM ativo (24 clientes estruturados).",
+      "solucao": "Aplicação full-stack em React, TypeScript, Tailwind CSS e Supabase com rotas dedicadas (/, /caixa, /gestao), cálculo automático de comissões (50% escovas, 30% químicas, 0% reposição cabelo), CRM e DRE operacional.",
+      "tipo_projeto": "Público",
+      "titulo": "Plataforma Web & Mini-ERP / DRE em Produção — Salão Ginnas"
+    },
+    {
+      "confidencialidade": "Público",
+      "desafio": "Conectar demandas reais de empregabilidade inclusiva a indicadores ESG auditáveis pelas empresas.",
+      "descricao": "Plataforma B2C/B2B desenvolvida para a 15ª edição do Campus Mobile (Categoria Diversidade), conectando métricas ESG corporativas à inclusão de pessoas trans no mercado de trabalho.",
+      "ferramentas_utilizadas": "ESG (GRI / SASB / ABNT PR 2030), Product Design, IA Generativa, Prototipação",
+      "id": 19,
+      "organizacao": "Instituto Claro / Campus Mobile",
+      "resultados_impacto": "Projeto completo submetido com protótipo, mockups e modelagem de impacto social e corporativo.",
+      "solucao": "Desenho de produto com mapa geolocalizado de oportunidades, score de inclusão alinhado a padrões GRI, SASB e ABNT PR 2030, e assistente conversacional com IA.",
+      "tipo_projeto": "Público",
+      "titulo": "Plataforma IncluiESG — Campus Mobile 15ª Edição"
+    },
+    {
+      "confidencialidade": "Público",
+      "desafio": "Coordenar uma equipe multidisciplinar remota de 9 estudantes com perfis distintos sob prazo competitivo.",
+      "descricao": "Proposta de inovação de negócios (Nestlé ICE CLUB & ICE POINT) elaborada para o desafio universitário nacional Nestlé Campus Challenge 2026.",
+      "ferramentas_utilizadas": "Liderança, Estratégia de Negócios, Inovação, Gestão de Projetos, Pitch",
+      "id": 20,
+      "organizacao": "Nestlé Brasil",
+      "resultados_impacto": "Entrega concluída no prazo entre mais de 5 mil inscritos no Brasil, com integração coesa das 5 áreas.",
+      "solucao": "Atuação como capitã da equipe (UFC), estruturando divisão de entregas entre 5 frentes (Negócios, Design, Marketing, Tecnologia e Dados & Insights) e consolidação executiva do case.",
+      "tipo_projeto": "Público",
+      "titulo": "Nestlé Campus Challenge 2026 — Equipe Grão na Prática (ICE CLUB & ICE POINT)"
+    },
+    {
+      "confidencialidade": "Público",
+      "desafio": "Automatizar a coleta de séries históricas e estruturar premissas consistentes de fluxo de caixa descontado e risco-retorno.",
+      "descricao": "Conjunto de modelos quantitativos e fundamentalistas em Python e Excel para valuation de companhia listada na B3 (CURY3) e estudo de correlação e risco entre Ouro (XAU/USD) e S&P 500.",
+      "ferramentas_utilizadas": "Python, yfinance, Excel, DCF, CAPM/WACC, Análise Quantitativa",
+      "id": 21,
+      "organizacao": "Projeto Autônomo / Mercado Financeiro",
+      "resultados_impacto": "Modelos completos e reproduzíveis para avaliação de ativos e diversificação de portfólio.",
+      "solucao": "Scripts Python (yfinance, pandas) integrados a planilhas estruturadas de DCF, CAPM/WACC, análise de sensibilidade e matriz de correlação histórica de 5 anos.",
+      "tipo_projeto": "Público",
+      "titulo": "Modelagem Financeira DCF (CURY3) & Análise Quantitativa Ouro × S&P 500"
+    },
+    {
+      "confidencialidade": "Privado / Interno",
+      "desafio": "Centralizar projetos, estudos, vagas, prospecção e memória de contexto sem perder rastreabilidade e segurança de dados.",
+      "descricao": "Sistema pessoal de governança, segundo cérebro no Notion (método PARA) e automações determinísticas no padrão DOE (Directive, Orchestration, Execution) integradas via Notion MCP.",
+      "ferramentas_utilizadas": "Notion API / MCP, Python, SQLite, DOE Framework, Engenharia de Contexto",
+      "id": 22,
+      "organizacao": "Autônomo (Melsi OS / Melsi Digital)",
+      "resultados_impacto": "Ecossistema operacional unificado gerenciando carreira, graduação UFC, projetos técnicos e prospecção.",
+      "solucao": "Arquitetura modular com Context Library, Prompt Vault Mestre, scripts Python/SQLite, Notion API/MCP e agentes especializados com controle de sensibilidade.",
+      "tipo_projeto": "Privado / Interno",
+      "titulo": "Melsi OS — Arquitetura Second Brain (PARA) & Ecossistema de Agentes IA"
     }
   ],
   "radar_areas": [
