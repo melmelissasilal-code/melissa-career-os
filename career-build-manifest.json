@@ -1,10 +1,11 @@
 {
-  "build_id": "af39ed193a4f2220cc2ca5f2a235ba258087212dabac44c01f3f248c1b0fa131",
+  "build_id": "0f8c3123f12a3764fe93d18d4ab50b75640d7dcbeeeabccc1a517a6b55f346b1",
   "files": {
-    "assets/app.js": "0e6c48d04d1bcb755c0b5b51deb9d0a39268099fe0f7d96c655b7825206d23f7",
-    "dashboard_vagas.html": "d2d8ee478093592952c8d4aa454921e49b26f70a45ac396f243c673d38ea2922",
-    "data.js": "3bc0de31197a16d434f1b611b314acbb73c063d83eaba78d3e36f31c11a6cfc5",
-    "data.json": "ecd7c15a7b883a74210f8e427b16b4a57f2edcc5be7a936362cc6bc9b81b527b",
-    "index.html": "b5b42a0165067a2600ef74ebf1a9cff5bf59f921a32821ddbfc41ffdbeadb3c6"
+    "assets/portfolio.js": "9d81117f85fdb89253dc504559b3a25a363c6b9ae8caf2993c85c18fb6ba26a8",
+    "data.js": "f6a50a19e36b562e3f38e112c390587ed405c79710218674e0ce8424e9d7a93a",
+    "data.json": "8baaa2e30786dc2eb5bec49aeba585da5f8018deff3acfa403fdf0181c81b8d2",
+    "favicon.ico": "05b4fce6817024e88645f3c241e15b648c4ce95c0165ebbea66b1fe8eff89c05",
+    "index.html": "2851da159df5e56a31134848f739304952f004218ec34166a0721f9ac73415ba",
+    "portfolio.html": "32917737cfbd58a4a4142be6c0848f16379e7c1a4091cedb204baccdfb75a641"
   }
 }

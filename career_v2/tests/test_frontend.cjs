@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const source = fs.readFileSync(path.join(__dirname,'../frontend/assets/app.js'),'utf8');
+const source = fs.readFileSync(path.join(__dirname,'../frontend/cockpit/assets/app.js'),'utf8');
 class Element {
   constructor(tag='div') { this.tagName=tag; this.children=[]; this.events={}; this.dataset={}; this.value=''; this.textContent=''; this.hidden=false; this.attributes={}; }
   append(...items) { this.children.push(...items); }

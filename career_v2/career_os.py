@@ -21,11 +21,12 @@ from datetime import datetime, time, timedelta, timezone
 from pathlib import Path
 from urllib.parse import quote
 
-from migrate_v2 import REVIEW_QUERIES, category, connect, digest, normalized
+from migrate_v2 import REVIEW_QUERIES, backup, category, connect, digest, normalized
 
 HERE = Path(__file__).resolve().parent
 DEFAULT_REPO = HERE.parent
 DEFAULT_ROOT = DEFAULT_REPO.parent / 'MELISSA_CAREER_OS'
+COCKPIT_REL = Path('16_DASHBOARDS_E_NOTION') / 'COCKPIT_LOCAL'
 LOCAL_TZ = timezone(timedelta(hours=-3), 'America/Sao_Paulo (UTC-03)')
 STOP = set('a o as os um uma de da do das dos e em no na nos nas para por com que se ao aos ou sua seu suas seus the and or of to in for with is are an on you your we our'.split())
 PROHIBITED = re.compile(r'(70\s*%[^\n.]{0,80}assiduidade|assiduidade[^\n.]{0,80}70\s*%)', re.I)
@@ -149,7 +150,7 @@ def operational(snapshot, now=None):
         immediate = any(word in normalized(p.get('proximo_prazo')) for word in ('imediat', 'urgente'))
         p.update(prazo_iso=due.isoformat() if due else None,
                  prazo_vencido=active and hours is not None and hours < 0,
-                 urgente=active and (immediate or (hours is not None and hours <= 48)),
+                 urgente=active and ((hours is None and immediate) or (hours is not None and 0 <= hours <= 48)),
                  proximos_7_dias=active and hours is not None and 0 <= hours <= 168,
                  prazo_indefinido=active and bool(p.get('proximo_prazo')) and due is None,
                  inicio_evento=meta.get('inicio_evento'), fim_evento=meta.get('fim_evento'),
@@ -172,20 +173,26 @@ def operational(snapshot, now=None):
     return rows
 
 
-def status(db):
+def status(db, only_active=False):
     snapshot = read_snapshot(db)
     rows = operational(snapshot)
     print('MELISSA CAREER OS 2.0 | horário de Brasília')
     print('Categorias:', dict(Counter(p['categoria'] for p in rows)))
     print('Cadastros:', {k: len(snapshot[k]) for k in REVIEW_QUERIES})
     for p in rows:
+        if only_active and p['categoria'] not in ('ativo', 'contratado'):
+            continue
         flags = []
         if p['prazo_vencido']: flags.append('PRAZO VENCIDO')
         if p['proximos_7_dias']: flags.append('PRÓXIMOS 7 DIAS')
         if p['urgente']: flags.append('URGENTE')
         if p['conflitos']: flags.append('CONFLITO DE AGENDA')
         if p['prazo_indefinido']: flags.append('DATA A CONFIRMAR')
-        if p['categoria'] == 'encerrado' and p['autopsia_status'] != 'concluida': flags.append('AUTÓPSIA ' + p['autopsia_status'])
+        st_norm = normalized(p['status'])
+        if (p['categoria'] == 'encerrado'
+                and ('reprov' in st_norm or 'nao aprov' in st_norm)
+                and p['autopsia_status'] != 'concluida'):
+            flags.append('AUTÓPSIA ' + p['autopsia_status'])
         print(f"[{p['id']}] {p['empresa']} | {p['cargo_vaga']} | {p['status']} | {p['etapa_atual'] or '-'}")
         if flags: print('  ' + ' / '.join(flags))
     pending = sum(r['decisao'] != 'aprovado' for r in snapshot['revisoes_factuais'])
@@ -260,6 +267,41 @@ def projection(snapshot, links):
     return data
 
 
+def public_projection(private_data):
+    """Sanitized public showcase projection without private applications, autopsies or internal projects."""
+    projetos_publicos = [
+        p for p in private_data.get('projetos', [])
+        if 'interno' not in normalized(p.get('confidencialidade'))
+        and 'confidencial' not in normalized(p.get('confidencialidade'))
+    ]
+    radar_publico = [
+        {
+            'area_nome': r.get('area_nome'),
+            'fit_percentual': r.get('fit_percentual'),
+            'nivel_afinidade': r.get('nivel_afinidade'),
+            'principais_forcas': r.get('principais_forcas'),
+        }
+        for r in private_data.get('radar_areas', [])
+    ]
+    pub = {
+        'perfil': private_data.get('perfil', {}),
+        'experiencias': private_data.get('experiencias', []),
+        'projetos': projetos_publicos,
+        'historias_star': private_data.get('historias_star', []),
+        'competencias': private_data.get('competencias', []),
+        'radar_areas': radar_publico,
+    }
+    pub_hash = hashlib.sha256(dumps(pub).encode('utf-8')).hexdigest()
+    pub['meta'] = {
+        'schema_version': '2.0',
+        'build_id': pub_hash,
+        'timezone': 'America/Sao_Paulo',
+        'visibilidade': 'publica',
+        'fonte': 'SQLite + Markdown canônicos; revisão factual por hash',
+    }
+    return pub
+
+
 def csv_bytes(rows, fields=None):
     fields = fields or sorted({key for row in rows for key in row}) or ['id']
     stream = io.StringIO(newline='')
@@ -300,6 +342,7 @@ def commit_outputs(root, outputs):
         for path, raw in outputs.items():
             if path.read_bytes() != raw: raise RuntimeError(f'Divergência após escrita: {path}')
         journal.unlink()
+        shutil.rmtree(stash, ignore_errors=True)
     except BaseException:
         for item in records:
             path = Path(item['path'])
@@ -320,11 +363,19 @@ def sync(root, db, repo):
         data = projection(snapshot, links)
         raw = dumps(data)
         if PROHIBITED.search(raw): raise ValueError('Alegação proibida detectada na publicação.')
+        pub_data = public_projection(data)
+        pub_raw = dumps(pub_data)
+        if PROHIBITED.search(pub_raw): raise ValueError('Alegação proibida detectada na publicação pública.')
         outputs = dict(assets)
-        outputs[repo / 'data.json'] = raw.encode('utf-8')
-        outputs[repo / 'data.js'] = ('window.CAREER_DATA = ' + raw.rstrip() + ';\n').encode('utf-8')
-        for relative in ('index.html', 'dashboard_vagas.html', 'assets/app.js'):
-            outputs[confined(repo, relative)] = confined(HERE / 'frontend', relative).read_bytes()
+        cockpit_dir = root / COCKPIT_REL
+        outputs[cockpit_dir / 'data.json'] = raw.encode('utf-8')
+        outputs[cockpit_dir / 'data.js'] = ('window.CAREER_DATA = ' + raw.rstrip() + ';\n').encode('utf-8')
+        for relative in ('index.html', 'dashboard_vagas.html', 'assets/app.js', 'favicon.ico'):
+            outputs[confined(cockpit_dir, relative)] = confined(HERE / 'frontend' / 'cockpit', relative).read_bytes()
+        outputs[repo / 'data.json'] = pub_raw.encode('utf-8')
+        outputs[repo / 'data.js'] = ('window.CAREER_DATA = ' + pub_raw.rstrip() + ';\n').encode('utf-8')
+        for relative in ('index.html', 'portfolio.html', 'assets/portfolio.js', 'favicon.ico'):
+            outputs[confined(repo, relative)] = confined(HERE / 'frontend' / 'public', relative).read_bytes()
         export_dir = root / '16_DASHBOARDS_E_NOTION' / 'CSV_EXPORTS_V2'
         for key, value in data.items():
             if isinstance(value, list) and key != 'avisos_anexos':
@@ -336,13 +387,13 @@ def sync(root, db, repo):
         if [(str(r['id']),r['status'],r['etapa_atual'] or '') for r in data['processos_seletivos']] != [
                 (r['id'],r['status'],r['etapa_atual']) for r in decoded]:
             raise RuntimeError('Divergência SQLite -> CSV.')
-        if json.loads(raw) != data: raise RuntimeError('Divergência JSON.')
+        if json.loads(raw) != data or json.loads(pub_raw) != pub_data: raise RuntimeError('Divergência JSON.')
         if read_snapshot(db) != snapshot: raise RuntimeError('Banco mudou durante o build. Execute sync novamente.')
         hashes = {str(p.relative_to(repo)).replace('\\','/'): hashlib.sha256(b).hexdigest()
                   for p,b in outputs.items() if p.is_relative_to(repo)}
-        outputs[repo / 'career-build-manifest.json'] = dumps({'build_id': data['meta']['build_id'], 'files': hashes}).encode('utf-8')
+        outputs[repo / 'career-build-manifest.json'] = dumps({'build_id': pub_data['meta']['build_id'], 'files': hashes}).encode('utf-8')
         changed = commit_outputs(root, outputs)
-    print(f'Sync validado: {len(data["processos_seletivos"])} processos; {changed} arquivos alterados; build {data["meta"]["build_id"][:12]}.')
+    print(f'Sync validado: {len(data["processos_seletivos"])} processos; {changed} arquivos alterados; build {pub_data["meta"]["build_id"][:12]}.')
     return data
 
 
@@ -357,6 +408,7 @@ def review_record(db, table, record_id, decision, evidence):
         raise ValueError('Entidade não permitida.')
     if not evidence.strip():
         raise ValueError('Registre a confirmação factual e a decisão de divulgação.')
+    backup(db)
     con = connect(db)
     try:
         with con:
@@ -384,6 +436,7 @@ def add_vaga(root, db, empresa, cargo, area, plataforma='A confirmar', status_va
     payload = dict(empresa=empresa,cargo=cargo,area=area,plataforma=plataforma,status=status_value)
     token = digest(payload)
     key = key or token
+    backup(db)
     with lock(root):
         con = connect(db)
         created = []
@@ -423,6 +476,73 @@ def add_vaga(root, db, empresa, cargo, area, plataforma='A confirmar', status_va
         except BaseException:
             con.rollback()
             for path in created: path.unlink(missing_ok=True)
+            raise
+        finally:
+            con.close()
+
+
+def update_vaga(root, db, pid, status_value=None, etapa=None, prazo=None):
+    fields = {}
+    if status_value is not None:
+        if not status_value.strip(): raise ValueError('Status não pode ser vazio.')
+        fields['status'] = status_value.strip()
+    if etapa is not None:
+        if not etapa.strip(): raise ValueError('Etapa não pode ser vazia.')
+        fields['etapa_atual'] = etapa.strip()
+    if prazo is not None:
+        fields['proximo_prazo'] = prazo.strip() or None
+    if not fields:
+        raise ValueError('Informe ao menos um campo (--status, --etapa ou --prazo).')
+    backup(db)
+    with lock(root):
+        con = connect(db)
+        try:
+            con.execute('BEGIN IMMEDIATE')
+            require_v2(con)
+            current = con.execute('SELECT * FROM processos_seletivos WHERE id=?', (pid,)).fetchone()
+            if current is None:
+                raise ValueError(f'Processo {pid} inexistente.')
+            antes = {k: current[k] for k in fields}
+            clauses = ', '.join(f'{k}=?' for k in fields)
+            con.execute(f'UPDATE processos_seletivos SET {clauses} WHERE id=?', (*fields.values(), pid))
+            con.execute('''INSERT INTO audit_log(entidade,registro_id,evento,antes_json,depois_json,fonte,criado_em)
+                VALUES(?,?,?,?,?,?,?)''',
+                ('processos_seletivos', pid, 'atualizado', dumps(antes), dumps(fields),
+                 'CLI update-vaga', datetime.now(timezone.utc).isoformat()))
+            con.commit()
+            return pid, fields
+        except BaseException:
+            con.rollback()
+            raise
+        finally:
+            con.close()
+
+
+def close_vaga(root, db, pid, motivo):
+    if not motivo or not motivo.strip():
+        raise ValueError('Motivo do encerramento é obrigatório.')
+    motivo = motivo.strip()
+    backup(db)
+    with lock(root):
+        con = connect(db)
+        try:
+            con.execute('BEGIN IMMEDIATE')
+            require_v2(con)
+            current = con.execute('SELECT * FROM processos_seletivos WHERE id=?', (pid,)).fetchone()
+            if current is None:
+                raise ValueError(f'Processo {pid} inexistente.')
+            antes = {'status': current['status'], 'etapa_atual': current['etapa_atual']}
+            depois = {'status': 'Encerrado', 'etapa_atual': motivo}
+            con.execute('UPDATE processos_seletivos SET status=?, etapa_atual=? WHERE id=?',
+                        ('Encerrado', motivo, pid))
+            con.execute('''INSERT INTO audit_log(entidade,registro_id,evento,antes_json,depois_json,fonte,criado_em)
+                VALUES(?,?,?,?,?,?,?)''',
+                ('processos_seletivos', pid, 'encerrado', dumps(antes), dumps(depois),
+                 'CLI close-vaga', datetime.now(timezone.utc).isoformat()))
+            con.commit()
+            return pid
+        except BaseException:
+            con.rollback()
             raise
         finally:
             con.close()
@@ -547,7 +667,9 @@ def main():
     parser.add_argument('--db',type=Path)
     parser.add_argument('--repo',type=Path,default=DEFAULT_REPO)
     subs = parser.add_subparsers(dest='command',required=True)
-    subs.add_parser('status'); subs.add_parser('sync')
+    status_p = subs.add_parser('status'); status_p.add_argument('--ativos',action='store_true')
+    subs.add_parser('sync')
+    subs.add_parser('backup-db',help='Gera snapshot seguro do SQLite em backups/.')
     review = subs.add_parser('review-record',help='Registrar decisão factual explícita da titular, vinculada ao hash atual.')
     review.add_argument('--table',choices=tuple(REVIEW_QUERIES),required=True)
     review.add_argument('--id',type=int,required=True)
@@ -557,17 +679,35 @@ def main():
     for field in ('empresa','cargo','area'): add.add_argument('--'+field,required=True)
     add.add_argument('--plataforma',default='A confirmar'); add.add_argument('--status',default='Mapeada')
     add.add_argument('--key',help='Chave idempotente; outra chave permite uma nova candidatura para a mesma vaga.')
+    upd = subs.add_parser('update-vaga',help='Atualiza status, etapa ou prazo de uma vaga existente.')
+    upd.add_argument('--id',type=int,required=True)
+    upd.add_argument('--status',dest='status_value')
+    upd.add_argument('--etapa')
+    upd.add_argument('--prazo')
+    cls = subs.add_parser('close-vaga',help='Encerra vaga registrando o motivo na etapa e no audit_log.')
+    cls.add_argument('--id',type=int,required=True)
+    cls.add_argument('--motivo',required=True)
     ats = subs.add_parser('ats-score'); ats.add_argument('--vaga',type=Path,required=True); ats.add_argument('--cv',type=Path,required=True)
     dossie = subs.add_parser('build-dossie'); dossie.add_argument('--empresa',required=True)
     dossie.add_argument('--source',help='Caminho relativo à raiz para resolver ambiguidade.'); dossie.add_argument('--browser')
     args = parser.parse_args()
     db = args.db or args.root / '00_CENTRAL_DE_COMANDO' / 'melissa_career_os.db'
     try:
-        if args.command == 'status': status(db)
+        if args.command == 'status': status(db, only_active=args.ativos)
         elif args.command == 'sync': sync(args.root,db,args.repo)
+        elif args.command == 'backup-db':
+            out = backup(db)
+            if not out: raise ValueError(f'Banco inexistente: {db}')
+            print(out)
         elif args.command == 'add-vaga':
             pid,folder = add_vaga(args.root,db,args.empresa,args.cargo,args.area,args.plataforma,args.status,args.key)
             print(f'Processo {pid}: {folder}. Execute sync para atualizar as saídas.')
+        elif args.command == 'update-vaga':
+            pid, fields = update_vaga(args.root,db,args.id,args.status_value,args.etapa,args.prazo)
+            print(f'Processo {pid} atualizado: {list(fields)}. Execute sync para atualizar as saídas.')
+        elif args.command == 'close-vaga':
+            pid = close_vaga(args.root,db,args.id,args.motivo)
+            print(f'Processo {pid} encerrado. Execute sync para atualizar as saídas.')
         elif args.command == 'ats-score': print(dumps(ats_score(args.vaga,args.cv)))
         elif args.command == 'build-dossie': print(build_dossie(args.root,args.empresa,args.source,args.browser))
         elif args.command == 'review-record':

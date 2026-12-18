@@ -85,18 +85,19 @@ class CareerTests(unittest.TestCase):
         with con: con.execute('UPDATE processos_seletivos SET etapa_atual=? WHERE id=?',('1a Fase',pid))
         con.close()
         first = career.sync(self.root,self.db,self.repo)
-        json_path = self.repo/'data.json'
+        cockpit = self.root/'16_DASHBOARDS_E_NOTION/COCKPIT_LOCAL'
+        json_path = cockpit/'data.json'
         mtime = json_path.stat().st_mtime_ns
         second = career.sync(self.root,self.db,self.repo)
         self.assertEqual(first,second)
         self.assertEqual(mtime,json_path.stat().st_mtime_ns)
         self.assertEqual(json.loads(json_path.read_text(encoding='utf-8')),first)
-        js=(self.repo/'data.js').read_text(encoding='utf-8')
+        js=(cockpit/'data.js').read_text(encoding='utf-8')
         self.assertEqual(json.loads(js.removeprefix('window.CAREER_DATA = ').strip().removesuffix(';')),first)
         rows=list(csv.DictReader(io.StringIO((self.root/'16_DASHBOARDS_E_NOTION/CSV_EXPORTS_V2/notion_processos_seletivos.csv').read_text(encoding='utf-8-sig'))))
         self.assertEqual(rows[0]['etapa_atual'],'1a Fase')
         self.assertNotIn('anotacoes_estrategicas',rows[0])
-        self.assertNotIn('FALLBACK_DATA',(self.repo/'assets/app.js').read_text(encoding='utf-8'))
+        self.assertNotIn('FALLBACK_DATA',(cockpit/'assets/app.js').read_text(encoding='utf-8'))
 
     def test_ats_relative_rank_empty_and_unicode(self):
         job, good, bad = [self.base/name for name in ('vaga.md','cv.md','outro.md')]
@@ -151,19 +152,20 @@ class CareerTests(unittest.TestCase):
     def test_output_failure_restores_previous_generation(self):
         self.insert()
         career.sync(self.root,self.db,self.repo)
-        before=(self.repo/'data.json').read_bytes()
+        cockpit_json = self.root/'16_DASHBOARDS_E_NOTION/COCKPIT_LOCAL/data.json'
+        before=cockpit_json.read_bytes()
         self.insert('Outra empresa')
         real=career.atomic_write
         failed=False
         def failing(path,content):
             nonlocal failed
-            if Path(path)==self.repo/'data.js' and not failed:
+            if Path(path)==self.root/'16_DASHBOARDS_E_NOTION/COCKPIT_LOCAL/data.js' and not failed:
                 failed=True
                 raise OSError('Simulated write failure')
             return real(path,content)
         with patch.object(career,'atomic_write',side_effect=failing):
             with self.assertRaises(OSError): career.sync(self.root,self.db,self.repo)
-        self.assertEqual((self.repo/'data.json').read_bytes(),before)
+        self.assertEqual(cockpit_json.read_bytes(),before)
 
     def test_foreign_key_and_path_guards(self):
         con=connect(self.db)
@@ -221,6 +223,56 @@ class CareerTests(unittest.TestCase):
             self.assertEqual(con.execute('SELECT decisao FROM revisoes_factuais WHERE entidade=? AND registro_id=?',('historias_star',1)).fetchone()[0],'rejeitado')
             self.assertEqual(con.execute('SELECT count(*) FROM audit_log WHERE evento=?',('revisao_factual',)).fetchone()[0],1)
         finally: con.close()
+
+    def test_public_repo_excludes_private_processes_and_points_to_portfolio(self):
+        self.insert('Empresa Secreta')
+        career.sync(self.root, self.db, self.repo)
+        pub = json.loads((self.repo / 'data.json').read_text(encoding='utf-8'))
+        self.assertNotIn('processos_seletivos', pub)
+        self.assertNotIn('autopsias', pub)
+        self.assertNotIn('empresas_alvo', pub)
+        self.assertEqual(pub['meta']['visibilidade'], 'publica')
+        self.assertIn('portfolio.html', (self.repo / 'index.html').read_text(encoding='utf-8'))
+
+    def test_public_repo_excludes_internal_projects_and_cleans_rollback(self):
+        con = connect(self.db)
+        with con:
+            con.execute('CREATE TABLE projetos(id INTEGER PRIMARY KEY,titulo TEXT,confidencialidade TEXT)')
+            con.execute('INSERT INTO projetos VALUES(?,?,?)', (1, 'Projeto Aberto', 'Público'))
+            con.execute('INSERT INTO projetos VALUES(?,?,?)', (2, 'Projeto Interno', 'Privado / Interno'))
+        con.close()
+        migrate(self.db, requested_corrections=False)
+        for rid in (1, 2):
+            career.review_record(self.db, 'projetos', rid, 'aprovado', 'Revisado em teste')
+        career.sync(self.root, self.db, self.repo)
+        pub = json.loads((self.repo / 'data.json').read_text(encoding='utf-8'))
+        titles = [p['titulo'] for p in pub['projetos']]
+        self.assertEqual(titles, ['Projeto Aberto'])
+        self.assertFalse((self.root / '.career-build' / 'rollback').exists())
+
+    def test_update_and_close_vaga_record_audit_log(self):
+        pid, _ = career.add_vaga(self.root, self.db, 'Empresa X', 'Analista', 'Dados')
+        career.update_vaga(self.root, self.db, pid, etapa='Entrevista', prazo='2027-01-10')
+        career.close_vaga(self.root, self.db, pid, 'Encerrado pela titular')
+        con = connect(self.db)
+        try:
+            row = con.execute('SELECT status, etapa_atual, proximo_prazo FROM processos_seletivos WHERE id=?', (pid,)).fetchone()
+            self.assertEqual((row['status'], row['etapa_atual'], row['proximo_prazo']),
+                             ('Encerrado', 'Encerrado pela titular', '2027-01-10'))
+            events = [r[0] for r in con.execute('SELECT evento FROM audit_log WHERE registro_id=? ORDER BY id', (pid,))]
+            self.assertIn('atualizado', events)
+            self.assertIn('encerrado', events)
+        finally:
+            con.close()
+
+    def test_overdue_deadline_is_not_marked_urgent(self):
+        now = datetime(2026, 12, 18, 12, tzinfo=career.LOCAL_TZ)
+        old = self.insert(prazo='2026-10-11')
+        soon = self.insert(prazo='2026-12-19 10:00')
+        rows = {p['id']: p for p in career.operational(career.read_snapshot(self.db), now)}
+        self.assertTrue(rows[old]['prazo_vencido'])
+        self.assertFalse(rows[old]['urgente'])
+        self.assertTrue(rows[soon]['urgente'])
 
 
 if __name__=='__main__':
