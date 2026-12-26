@@ -1,4 +1,4 @@
-/* Career OS 2.0. No embedded personal data; safe DOM rendering. */
+/* Career OS 2.0 — Mission Control Cockpit. No embedded personal data; safe DOM rendering. */
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
@@ -6,22 +6,26 @@
   const hour = 3600000;
   let data;
   let selected = 'todos';
+
   function el(tag, value, className) {
     const node = document.createElement(tag);
     if (value !== undefined) node.textContent = String(value ?? '');
     if (className) node.className = className;
     return node;
   }
+
   function valid(value) {
     return value && value.meta?.schema_version === '2.0' &&
       Array.isArray(value.processos_seletivos) && Array.isArray(value.autopsias);
   }
+
   function fail(message) {
     $('data-error').hidden = false;
     $('data-error').textContent = message;
     $('cards').replaceChildren();
     $('filters').disabled = true;
   }
+
   async function load() {
     try {
       if (valid(window.CAREER_DATA)) data = window.CAREER_DATA;
@@ -41,14 +45,21 @@
       fail(`Dados indisponíveis. ${error.message} Execute career_os.py sync. Não há dados de demonstração substituindo seus registros.`);
     }
   }
+
   function date(value) {
     if (!value) return null;
     const number = Date.parse(value);
     return Number.isFinite(number) ? number : null;
   }
+
   function readable(value) {
     return new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Sao_Paulo',dateStyle:'short',timeStyle:'short'}).format(value);
   }
+
+  function readableDate(value) {
+    return new Intl.DateTimeFormat('pt-BR', {timeZone:'America/Sao_Paulo',dateStyle:'short'}).format(value);
+  }
+
   function state(p) {
     const due = date(p.prazo_iso);
     const active = p.categoria === 'ativo';
@@ -58,6 +69,7 @@
     const waiting = active && /aguard|retorno|triagem|submetid|an[aá]lise de perfil/i.test(`${p.status} ${p.etapa_atual}`);
     return {due,active,overdue,urgent,waiting};
   }
+
   function conflicts(rows) {
     const result = new Map();
     for (let i=0;i<rows.length;i++) {
@@ -75,6 +87,7 @@
     }
     return result;
   }
+
   function attachment(label, path) {
     if (!path || !/^documents\/[a-f0-9]{20}\.(pdf|png|jpe?g|webp)$/.test(path)) {
       return el('span',`${label}: não vinculado/revisado`,'muted');
@@ -83,6 +96,80 @@
     link.href=path; link.target='_blank'; link.rel='noopener noreferrer';
     return link;
   }
+
+  function renderCountdownBox(ms) {
+    const wrap = el('div', undefined, 'focus-countdown');
+    const safe = Math.max(0, ms);
+    const days = Math.floor(safe / 86400000);
+    const hours = Math.floor((safe % 86400000) / 3600000);
+    const mins = Math.floor((safe % 3600000) / 60000);
+    const secs = Math.floor((safe % 60000) / 1000);
+    const parts = [
+      [String(days).padStart(2, '0'), 'dias'],
+      [String(hours).padStart(2, '0'), 'hrs'],
+      [String(mins).padStart(2, '0'), 'min'],
+      [String(secs).padStart(2, '0'), 'seg'],
+    ];
+    parts.forEach(([num, lbl], idx) => {
+      if (idx > 0) wrap.append(el('span', ':', 'cd-sep'));
+      const box = el('div', undefined, 'cd-box');
+      box.append(el('span', num, 'cd-num'), el('span', lbl, 'cd-lbl'));
+      wrap.append(box);
+    });
+    return wrap;
+  }
+
+  function renderFocusZone(rows) {
+    const zone = $('focus-zone');
+    if (!zone) return;
+    const hired = rows.find(p => p.categoria === 'contratado');
+    const urgentNext = rows
+      .filter(p => state(p).urgent && date(p.prazo_iso) !== null)
+      .sort((a, b) => date(a.prazo_iso) - date(b.prazo_iso))[0];
+    const target = urgentNext || hired || rows.find(p => p.categoria === 'ativo' && date(p.prazo_iso) !== null);
+    if (!target) {
+      zone.hidden = true;
+      zone.replaceChildren();
+      return;
+    }
+    zone.hidden = false;
+    const kicker = el('div', undefined, 'focus-kicker');
+    kicker.append(el('span', '', 'pulse'), el('span', target.categoria === 'contratado' ? 'FOCO PRINCIPAL · PRÓXIMO MARCO' : 'ATENÇÃO IMEDIATA · PRAZO MAIS PRÓXIMO'));
+    const row = el('div', undefined, 'focus-row');
+    const main = el('div', undefined, 'focus-main');
+    main.append(
+      el('div', target.empresa, 'focus-company'),
+      el('div', target.cargo_vaga, 'focus-title'),
+      el('div', target.etapa_atual || target.status, 'focus-detail'),
+    );
+    row.append(main);
+    const due = date(target.prazo_iso);
+    if (due !== null) {
+      row.append(renderCountdownBox(due - now()));
+    }
+    zone.replaceChildren(kicker, row);
+  }
+
+  function renderTimeline(rows) {
+    const strip = $('timeline-strip');
+    if (!strip) return;
+    const items = rows
+      .filter(p => (p.categoria === 'contratado' || p.categoria === 'ativo') && date(p.prazo_iso) !== null)
+      .sort((a, b) => date(a.prazo_iso) - date(b.prazo_iso));
+    if (!items.length) {
+      strip.replaceChildren(el('span', 'Nenhum marco com data futura registrada.', 'muted'));
+      return;
+    }
+    const nodes = items.map(p => {
+      const chip = el('div', undefined, `tl-chip ${p.categoria}`);
+      const text = el('div');
+      text.append(el('div', p.empresa, 'tl-name'), el('div', `${readableDate(date(p.prazo_iso))} · ${p.status}`, 'tl-when'));
+      chip.append(el('span', '', 'tl-dot'), text);
+      return chip;
+    });
+    strip.replaceChildren(...nodes);
+  }
+
   function render() {
     if (!data) return;
     const rows=data.processos_seletivos, clashes=conflicts(rows);
@@ -93,6 +180,10 @@
     $('urgent').textContent=rows.filter(p=>state(p).urgent).length;
     $('autopsy').textContent=closed.length ? `${complete} de ${closed.length} concluídas` : 'Nenhum processo encerrado';
     $('autopsy-progress').max=closed.length||1; $('autopsy-progress').value=complete;
+
+    renderFocusZone(rows);
+    renderTimeline(rows);
+
     const alerts=$('alerts'); alerts.replaceChildren();
     for (const p of rows) {
       const s=state(p);
@@ -111,7 +202,7 @@
     $('count').textContent=`${filtered.length} processos nesta visualização`;
     const cards=$('cards'); cards.replaceChildren();
     for (const p of filtered) {
-      const s=state(p), card=el('article',undefined,`card ${s.urgent?'urgent':''}`);
+      const s=state(p), card=el('article',undefined,`card ${p.categoria}${s.urgent?' urgent':''}`);
       card.append(el('span',p.categoria,'badge'),el('h3',p.empresa),el('p',p.cargo_vaga),el('p',p.status,'status'));
       card.append(el('p',p.etapa_atual||'Etapa a confirmar','muted'));
       card.append(el('p',s.due!==null?`Prazo: ${readable(s.due)}`:`Prazo: ${p.proximo_prazo||'não informado'}`));
@@ -122,6 +213,7 @@
     }
     if (!filtered.length) cards.append(el('p','Nenhum processo corresponde ao filtro.'));
   }
+
   function renderPortfolio() {
     const area=$('portfolio'); area.replaceChildren();
     const sections=[['Experiências','experiencias','instituicao','resumo_atividades'],
@@ -134,6 +226,7 @@
       }
     }
   }
+
   document.addEventListener('DOMContentLoaded',()=>{
     $('filters').addEventListener('click',event=>{
       const button=event.target.closest('button[data-filter]'); if (!button) return;
@@ -143,6 +236,10 @@
     });
     $('search').addEventListener('input',render);
     $('reload').addEventListener('click',()=>location.reload());
-    load(); setInterval(render,60000);
+    load();
+    setInterval(()=>{
+      if (data && $('focus-zone')) renderFocusZone(data.processos_seletivos);
+    },1000);
+    setInterval(render,60000);
   });
 })();

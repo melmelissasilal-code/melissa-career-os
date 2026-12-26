@@ -3,252 +3,560 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dashboard Interativo de People Analytics & DEI — Melissa da Silva Almeida</title>
+<title>Dashboard Interativo de People Analytics &amp; DEI — Melissa Almeida</title>
+<link rel="icon" href="favicon.ico">
 <style>
   :root {
+    color-scheme: dark;
+    --primary: #3b82f6;
+    --primary-dark: #2563eb;
+    --bg-main: #0b0f17;
+    --bg-card: #131b2c;
+    --bg-elevated: #192338;
+    --text-main: #f1f5f9;
+    --text-muted: #94a3b8;
+    --border: #233049;
+    --success: #10b981;
+    --success-soft: rgba(16, 185, 129, 0.14);
+    --purple: #8b5cf6;
+    --amber: #f59e0b;
+    --cyan: #06b6d4;
+    --radius: 14px;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  }
+  body.light-mode {
+    color-scheme: light;
     --primary: #2563eb;
     --primary-dark: #1d4ed8;
     --bg-main: #f8fafc;
     --bg-card: #ffffff;
+    --bg-elevated: #f1f5f9;
     --text-main: #0f172a;
-    --text-muted: #64748b;
+    --text-muted: #475569;
     --border: #e2e8f0;
-    --success: #10b981;
-    --purple: #8b5cf6;
-    --amber: #f59e0b;
-    --radius: 10px;
-    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.07);
+    --success: #059669;
+    --success-soft: rgba(16, 185, 129, 0.12);
+    --shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', system-ui, sans-serif; background: var(--bg-main); color: var(--text-main); padding: 1.5rem; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+    background: var(--bg-main);
+    color: var(--text-main);
+    padding: 1.5rem 1.25rem 3.5rem;
+    line-height: 1.5;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
   .container { max-width: 1200px; margin: 0 auto; }
-  
+
   header {
     background: var(--bg-card);
-    padding: 1.5rem 2rem;
+    padding: 1.4rem 1.75rem;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.2rem;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: 1rem;
     box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
   }
-  .header-titles h1 { font-size: 1.4rem; color: var(--text-main); }
-  .header-titles p { font-size: 0.88rem; color: var(--text-muted); }
-  .author-badge { background: #eff6ff; color: var(--primary); border: 1px solid #bfdbfe; padding: 0.4rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
-  
+  header::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 3px;
+    background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4);
+  }
+  .header-titles h1 { font-size: 1.38rem; font-weight: 800; letter-spacing: -0.02em; }
+  .header-titles p { font-size: 0.86rem; color: var(--text-muted); margin-top: 0.2rem; }
+  .header-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+  .author-badge {
+    background: rgba(59, 130, 246, 0.14);
+    color: #60a5fa;
+    border: 1px solid rgba(59, 130, 246, 0.3);
+    padding: 0.38rem 0.8rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  body.light-mode .author-badge { color: var(--primary); }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.44rem 0.88rem;
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-main);
+    transition: all 0.15s ease;
+  }
+  .btn:hover { border-color: var(--primary); }
+  .btn.primary {
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    border-color: transparent;
+    color: #ffffff;
+  }
+
+  .synthetic-note {
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.28);
+    border-radius: 10px;
+    padding: 0.65rem 1rem;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 1.2rem;
+  }
+  .synthetic-note strong { color: var(--amber); }
+
   /* Filters */
   .filters-bar {
     background: var(--bg-card);
-    padding: 1rem 1.5rem;
+    padding: 0.95rem 1.35rem;
     border-radius: var(--radius);
     border: 1px solid var(--border);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     display: flex;
-    gap: 1.5rem;
+    gap: 1.1rem;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
   }
-  .filter-group { display: flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 600; color: var(--text-muted); }
-  select { padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.85rem; color: var(--text-main); background: #fff; outline: none; }
-  
+  .filters-left { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
+  .filter-group {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-muted);
+  }
+  select {
+    padding: 0.42rem 0.72rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font: inherit;
+    font-size: 0.84rem;
+    color: var(--text-main);
+    background: var(--bg-elevated);
+    outline: none;
+    cursor: pointer;
+  }
+  select:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
   /* KPI Cards */
-  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
-  .kpi-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); }
-  .kpi-title { font-size: 0.82rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.3rem; }
-  .kpi-value { font-size: 1.8rem; font-weight: 800; color: var(--primary); line-height: 1.1; margin-bottom: 0.4rem; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+  .kpi-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.2rem 1.3rem;
+    box-shadow: var(--shadow);
+  }
+  .kpi-title {
+    font-size: 0.74rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 0.35rem;
+  }
+  .kpi-value {
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: #60a5fa;
+    line-height: 1.1;
+    margin-bottom: 0.35rem;
+    font-variant-numeric: tabular-nums;
+  }
+  body.light-mode .kpi-value { color: var(--primary); }
   .kpi-meta { font-size: 0.78rem; color: var(--success); font-weight: 600; }
 
   /* Charts Grid */
-  .charts-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 1.2rem;
+    margin-bottom: 1.25rem;
+  }
   @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } }
-  .chart-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: var(--shadow); }
-  .chart-header { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-main); display: flex; justify-content: space-between; align-items: center; }
+  .chart-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.25rem 1.35rem;
+    box-shadow: var(--shadow);
+    overflow-x: auto;
+  }
+  .chart-header {
+    font-size: 0.98rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .chart-sub { font-size: 0.78rem; color: var(--text-muted); font-weight: 500; }
 
   /* Bar Charts */
-  .bar-row { margin-bottom: 0.75rem; }
-  .bar-info { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 0.25rem; }
-  .bar-track { width: 100%; height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+  .bar-row { margin-bottom: 0.88rem; transition: opacity 0.2s ease; }
+  .bar-row.dimmed { opacity: 0.32; }
+  .bar-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.83rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    gap: 0.75rem;
+  }
+  .bar-track {
+    width: 100%;
+    height: 10px;
+    background: var(--bg-elevated);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.35s ease;
+  }
 
   /* Table */
-  table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
-  th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border); }
-  th { background: #f1f5f9; color: var(--text-muted); font-weight: 700; text-transform: uppercase; font-size: 0.75rem; }
-  tr:hover { background: #f8fafc; }
-  .badge-tag { padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; min-width: 640px; }
+  th, td { padding: 0.78rem 0.9rem; text-align: left; border-bottom: 1px solid var(--border); }
+  th {
+    background: var(--bg-elevated);
+    color: var(--text-muted);
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 0.71rem;
+    letter-spacing: 0.05em;
+  }
+  tbody tr:hover { background: rgba(59, 130, 246, 0.05); }
+  .badge-tag {
+    display: inline-block;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    font-size: 0.73rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .tag-saude { background: rgba(59, 130, 246, 0.16); color: #60a5fa; }
+  .tag-dei { background: rgba(139, 92, 246, 0.16); color: #a78bfa; }
+  .tag-ergonomia { background: rgba(16, 185, 129, 0.16); color: #34d399; }
+  .tag-done { background: var(--success-soft); color: var(--success); }
+  body.light-mode .tag-saude { color: #2563eb; }
+  body.light-mode .tag-dei { color: #7c3aed; }
+  body.light-mode .tag-ergonomia { color: #059669; }
+  .empty-row td { text-align: center; color: var(--text-muted); padding: 1.5rem; }
 </style>
 </head>
 <body>
 <div class="container">
-  
   <header>
     <div class="header-titles">
-      <h1>Dashboard Interativo de People Analytics & DEI</h1>
-      <p>Simulação em tempo real de adesão a campanhas corporativas, engajamento e eNPS &bull; Banco do Nordeste</p>
+      <h1>Dashboard Interativo de People Analytics &amp; DEI</h1>
+      <p>Simulação dinâmica de adesão a campanhas corporativas, engajamento e eNPS por unidade e eixo</p>
     </div>
-    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
-      <span class="author-badge">Melissa Career OS &bull; Portfólio Vivo</span>
-      <a href="portfolio.html" style="display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.4rem 0.85rem; background: var(--primary); color: #ffffff; text-decoration: none; border-radius: 6px; font-size: 0.82rem; font-weight: 700; transition: background 0.15s ease;" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">
-        ⬅️ Voltar ao Portfólio
-      </a>
+    <div class="header-actions">
+      <span class="author-badge">Melissa Career OS · Portfólio Vivo</span>
+      <button class="btn" id="themeToggle" type="button">☀️ Claro</button>
+      <a class="btn primary" href="portfolio.html">⬅️ Voltar ao Portfólio</a>
     </div>
   </header>
 
-  <!-- Filtros -->
-  <div class="filters-bar">
-    <div class="filter-group">
-      <label>Ano Base:</label>
-      <select id="anoFilter"><option>2026</option></select>
-    </div>
-    <div class="filter-group">
-      <label>Gerência / Unidade:</label>
-      <select id="gerenciaFilter">
-        <option value="todas">Todas as Unidades</option>
-        <option value="ti">Tecnologia da Informação</option>
-        <option value="operacoes">Operações e Logística</option>
-        <option value="negocios">Agências e Negócios</option>
-        <option value="juridico">Jurídico & Compliance</option>
-      </select>
-    </div>
-    <div class="filter-group">
-      <label>Eixo Temático:</label>
-      <select id="temaFilter">
-        <option value="todos">Todos os Eixos</option>
-        <option value="saude">Saúde & Bem-Estar</option>
-        <option value="dei">Diversidade & Inclusão (DEI)</option>
-        <option value="ergonomia">Ergonomia & Prevenção</option>
-      </select>
-    </div>
+  <div class="synthetic-note">
+    <strong>Nota de LGPD &amp; Confidencialidade:</strong> Todos os números, nomes de campanhas e recortes exibidos neste painel são <strong>dados sintéticos ilustrativos</strong> criados para demonstração técnica de People Analytics. Nenhum dado interno ou pessoal real é divulgado.
   </div>
 
-  <!-- KPIs Principais -->
+  <div class="filters-bar">
+    <div class="filters-left">
+      <div class="filter-group">
+        <label for="anoFilter">Ano Base:</label>
+        <select id="anoFilter">
+          <option value="2026">2026</option>
+          <option value="2025">2025</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="gerenciaFilter">Unidade:</label>
+        <select id="gerenciaFilter">
+          <option value="todas">Todas as Unidades</option>
+          <option value="ti">Tecnologia &amp; Inovação</option>
+          <option value="operacoes">Operações &amp; Fomento</option>
+          <option value="gp">Gestão de Pessoas &amp; Com.</option>
+          <option value="juridico">Jurídico &amp; Compliance</option>
+          <option value="negocios">Rede de Agências</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="temaFilter">Eixo Temático:</label>
+        <select id="temaFilter">
+          <option value="todos">Todos os Eixos</option>
+          <option value="saude">Saúde &amp; Bem-Estar</option>
+          <option value="dei">Diversidade &amp; Inclusão (DEI)</option>
+          <option value="ergonomia">Ergonomia &amp; Prevenção</option>
+        </select>
+      </div>
+    </div>
+    <button class="btn" id="resetFilters" type="button">Limpar filtros</button>
+  </div>
+
   <div class="kpi-grid">
     <div class="kpi-card">
-      <div class="kpi-title">Total de Colaboradores Atendidos</div>
-      <div class="kpi-value" id="kpiParticipantes">1.428</div>
-      <div class="kpi-meta">▲ +14.2% em relação ao semestre anterior</div>
+      <div class="kpi-title">Participações Registradas</div>
+      <div class="kpi-value" id="kpiParticipantes">—</div>
+      <div class="kpi-meta" id="kpiParticipantesMeta"></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-title">Taxa Média de Adesão às Campanhas</div>
-      <div class="kpi-value" id="kpiAdesao">76.4%</div>
-      <div class="kpi-meta">Meta corporativa superada (>70%)</div>
+      <div class="kpi-title">Taxa Média de Adesão</div>
+      <div class="kpi-value" id="kpiAdesao">—</div>
+      <div class="kpi-meta" id="kpiAdesaoMeta"></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-title">eNPS Médio das Ações de GP</div>
-      <div class="kpi-value" id="kpiEnps">+72 pts</div>
-      <div class="kpi-meta">Zona de Excelência (>+50)</div>
+      <div class="kpi-title">eNPS Médio das Ações</div>
+      <div class="kpi-value" id="kpiEnps">—</div>
+      <div class="kpi-meta" id="kpiEnpsMeta"></div>
     </div>
     <div class="kpi-card">
-      <div class="kpi-title">Ações e Eventos Realizados</div>
-      <div class="kpi-value" id="kpiAcoes">26</div>
-      <div class="kpi-meta">100% no cronograma previsto</div>
+      <div class="kpi-title">Ações no Recorte</div>
+      <div class="kpi-value" id="kpiAcoes">—</div>
+      <div class="kpi-meta" id="kpiAcoesMeta"></div>
     </div>
   </div>
 
-  <!-- Gráficos e Detalhamentos -->
   <div class="charts-grid">
-    
-    <!-- Adesão por Diretoria -->
     <div class="chart-card">
       <div class="chart-header">
         <span>Adesão aos Programas por Área Corporativa</span>
-        <span style="font-size: 0.8rem; color: var(--text-muted);">% de Colaboradores Elegíveis</span>
+        <span class="chart-sub">% médio dos elegíveis no recorte</span>
       </div>
-      
-      <div class="bar-row">
-        <div class="bar-info"><span>Tecnologia da Informação & Inovação</span><span>84.2%</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width: 84.2%; background: var(--primary);"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-info"><span>Operações, Fomento & Crédito</span><span>78.5%</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width: 78.5%; background: var(--primary-dark);"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-info"><span>Gestão de Pessoas & Comunicação</span><span>88.0%</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width: 88%; background: var(--purple);"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-info"><span>Jurídico, Risco & Compliance</span><span>72.1%</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width: 72.1%; background: var(--amber);"></div></div>
-      </div>
-      <div class="bar-row">
-        <div class="bar-info"><span>Rede de Agências & Atendimento</span><span>69.4%</span></div>
-        <div class="bar-track"><div class="bar-fill" style="width: 69.4%; background: var(--success);"></div></div>
-      </div>
+      <div id="unitBars"></div>
     </div>
 
-    <!-- Distribuição por Eixo -->
     <div class="chart-card">
       <div class="chart-header">
-        <span>Distribuição Temática das Ações</span>
+        <span>Distribuição Temática</span>
+        <span class="chart-sub">% das participações</span>
       </div>
-      <div style="display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem;">
-        <div>
-          <div class="bar-info"><span>Saúde Mental & Qualidade de Vida</span><span>42%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 42%; background: #3b82f6;"></div></div>
-        </div>
-        <div>
-          <div class="bar-info"><span>Diversidade, Equidade & Inclusão (DEI)</span><span>35%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 35%; background: #8b5cf6;"></div></div>
-        </div>
-        <div>
-          <div class="bar-info"><span>Ergonomia e Saúde Ocupacional Preventiva</span><span>23%</span></div>
-          <div class="bar-track"><div class="bar-fill" style="width: 23%; background: #10b981;"></div></div>
-        </div>
-      </div>
+      <div id="themeBars"></div>
     </div>
-
   </div>
 
-  <!-- Tabela com Histórico de Eventos -->
   <div class="chart-card">
     <div class="chart-header">
-      <span>Registro das Últimas Campanhas e Indicadores de Participação</span>
+      <span>Registro de Campanhas e Indicadores (Dados Sintéticos)</span>
+      <span class="chart-sub" id="tableCount"></span>
     </div>
     <table>
       <thead>
         <tr>
           <th>Ação / Evento</th>
+          <th>Unidade</th>
           <th>Eixo Temático</th>
-          <th>Público Participante</th>
+          <th>Participantes</th>
           <th>Adesão</th>
-          <th>Avaliação Média</th>
+          <th>eNPS</th>
+          <th>Avaliação</th>
           <th>Status</th>
         </tr>
       </thead>
-      <tbody>
-        <tr>
-          <td><strong>Circuito de Saúde Mental & Resiliência</strong></td>
-          <td><span class="badge-tag" style="background: #eff6ff; color: #2563eb;">Saúde & Bem-Estar</span></td>
-          <td>420 colaboradores</td>
-          <td>82%</td>
-          <td>4.9 / 5.0</td>
-          <td><span class="badge-tag" style="background: #ecfdf5; color: #059669;">Concluído</span></td>
-        </tr>
-        <tr>
-          <td><strong>Semana da Diversidade, Equidade e Inclusão (DEI)</strong></td>
-          <td><span class="badge-tag" style="background: #f5f3ff; color: #7c3aed;">Inclusão & DEI</span></td>
-          <td>650 colaboradores</td>
-          <td>78%</td>
-          <td>4.8 / 5.0</td>
-          <td><span class="badge-tag" style="background: #ecfdf5; color: #059669;">Concluído</span></td>
-        </tr>
-        <tr>
-          <td><strong>Workshop de Ergonomia e Prevenção no Trabalho</strong></td>
-          <td><span class="badge-tag" style="background: #ecfdf5; color: #059669;">Ergonomia</span></td>
-          <td>358 colaboradores</td>
-          <td>74%</td>
-          <td>4.7 / 5.0</td>
-          <td><span class="badge-tag" style="background: #ecfdf5; color: #059669;">Concluído</span></td>
-        </tr>
-      </tbody>
+      <tbody id="campaignsBody"></tbody>
     </table>
   </div>
-
 </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const THEME_KEY = 'career-theme';
+  const UNITS = [
+    { id: 'gp', label: 'Gestão de Pessoas & Comunicação', color: '#8b5cf6' },
+    { id: 'ti', label: 'Tecnologia da Informação & Inovação', color: '#3b82f6' },
+    { id: 'operacoes', label: 'Operações, Fomento & Crédito', color: '#06b6d4' },
+    { id: 'juridico', label: 'Jurídico, Risco & Compliance', color: '#f59e0b' },
+    { id: 'negocios', label: 'Rede de Agências & Atendimento', color: '#10b981' },
+  ];
+  const THEMES = {
+    saude: { label: 'Saúde & Bem-Estar', color: '#3b82f6', tagClass: 'tag-saude' },
+    dei: { label: 'Diversidade & Inclusão (DEI)', color: '#8b5cf6', tagClass: 'tag-dei' },
+    ergonomia: { label: 'Ergonomia & Prevenção', color: '#10b981', tagClass: 'tag-ergonomia' },
+  };
+
+  // Dataset 100% sintético para demonstração interativa
+  const CAMPAIGNS = [
+    { ano: '2026', nome: 'Circuito Saúde Mental & Resiliência', unidade: 'gp', tema: 'saude', participantes: 210, adesao: 91, enps: 81, avaliacao: 4.9, status: 'Concluído' },
+    { ano: '2026', nome: 'Semana da Diversidade & Inclusão', unidade: 'ti', tema: 'dei', participantes: 265, adesao: 86, enps: 76, avaliacao: 4.8, status: 'Concluído' },
+    { ano: '2026', nome: 'Fórum de Liderança Feminina', unidade: 'operacoes', tema: 'dei', participantes: 198, adesao: 80, enps: 74, avaliacao: 4.8, status: 'Concluído' },
+    { ano: '2026', nome: 'Workshop Ergonomia & Prevenção Postural', unidade: 'negocios', tema: 'ergonomia', participantes: 224, adesao: 71, enps: 66, avaliacao: 4.7, status: 'Concluído' },
+    { ano: '2026', nome: 'Ciclo de Qualidade de Vida no Híbrido', unidade: 'ti', tema: 'saude', participantes: 175, adesao: 82, enps: 75, avaliacao: 4.8, status: 'Concluído' },
+    { ano: '2026', nome: 'Letramento Inclusivo & LGPD em RH', unidade: 'juridico', tema: 'dei', participantes: 112, adesao: 74, enps: 69, avaliacao: 4.7, status: 'Concluído' },
+    { ano: '2026', nome: 'Blitz de Ergonomia nas Unidades', unidade: 'operacoes', tema: 'ergonomia', participantes: 146, adesao: 77, enps: 70, avaliacao: 4.6, status: 'Concluído' },
+    { ano: '2026', nome: 'Campanha Setembro Amarelo — Escuta Ativa', unidade: 'negocios', tema: 'saude', participantes: 189, adesao: 69, enps: 68, avaliacao: 4.8, status: 'Concluído' },
+    { ano: '2026', nome: 'Check-up Preventivo & Pausa Ativa', unidade: 'juridico', tema: 'ergonomia', participantes: 94, adesao: 70, enps: 64, avaliacao: 4.6, status: 'Concluído' },
+    { ano: '2026', nome: 'Oficina Comunicação Não-Violenta (CNV)', unidade: 'gp', tema: 'dei', participantes: 128, adesao: 89, enps: 83, avaliacao: 4.9, status: 'Concluído' },
+    { ano: '2025', nome: 'Programa Bem-Estar & Sono', unidade: 'ti', tema: 'saude', participantes: 152, adesao: 74, enps: 64, avaliacao: 4.6, status: 'Concluído' },
+    { ano: '2025', nome: 'Diálogos sobre Inclusão & Equidade', unidade: 'gp', tema: 'dei', participantes: 164, adesao: 81, enps: 72, avaliacao: 4.7, status: 'Concluído' },
+    { ano: '2025', nome: 'Guia de Ergonomia no Trabalho', unidade: 'operacoes', tema: 'ergonomia', participantes: 129, adesao: 67, enps: 61, avaliacao: 4.5, status: 'Concluído' },
+    { ano: '2025', nome: 'Roda de Escuta & Prevenção ao Burnout', unidade: 'negocios', tema: 'saude', participantes: 141, adesao: 62, enps: 59, avaliacao: 4.5, status: 'Concluído' },
+    { ano: '2025', nome: 'Treinamento Compliance & Ambiente Seguro', unidade: 'juridico', tema: 'dei', participantes: 96, adesao: 68, enps: 62, avaliacao: 4.6, status: 'Concluído' },
+    { ano: '2025', nome: 'Semana Interna de Saúde Ocupacional', unidade: 'gp', tema: 'ergonomia', participantes: 118, adesao: 76, enps: 67, avaliacao: 4.7, status: 'Concluído' },
+  ];
+
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  };
+
+  function applyTheme(theme) {
+    const isLight = theme === 'light';
+    document.body.classList.toggle('light-mode', isLight);
+    document.getElementById('themeToggle').textContent = isLight ? '🌙 Escuro' : '☀️ Claro';
+    try { localStorage.setItem(THEME_KEY, isLight ? 'light' : 'dark'); } catch { /* ignore */ }
+  }
+
+  function render() {
+    const ano = document.getElementById('anoFilter').value;
+    const unidade = document.getElementById('gerenciaFilter').value;
+    const tema = document.getElementById('temaFilter').value;
+
+    const byYearTheme = CAMPAIGNS.filter((c) => c.ano === ano && (tema === 'todos' || c.tema === tema));
+    const filtered = byYearTheme.filter((c) => unidade === 'todas' || c.unidade === unidade);
+
+    const totalPart = filtered.reduce((acc, c) => acc + c.participantes, 0);
+    const avgAdesao = filtered.length ? filtered.reduce((acc, c) => acc + c.adesao, 0) / filtered.length : 0;
+    const avgEnps = filtered.length ? Math.round(filtered.reduce((acc, c) => acc + c.enps, 0) / filtered.length) : 0;
+
+    document.getElementById('kpiParticipantes').textContent = totalPart.toLocaleString('pt-BR');
+    document.getElementById('kpiParticipantesMeta').textContent = filtered.length
+      ? `Média de ${Math.round(totalPart / filtered.length)} por campanha`
+      : 'Sem registros no filtro';
+    document.getElementById('kpiAdesao').textContent = `${avgAdesao.toFixed(1)}%`;
+    document.getElementById('kpiAdesaoMeta').textContent = avgAdesao >= 70
+      ? 'Meta ilustrativa superada (≥ 70%)'
+      : 'Abaixo da meta ilustrativa (70%)';
+    document.getElementById('kpiEnps').textContent = filtered.length ? `+${avgEnps} pts` : '—';
+    document.getElementById('kpiEnpsMeta').textContent = avgEnps >= 75
+      ? 'Zona de Excelência (≥ +75)'
+      : avgEnps >= 50 ? 'Zona de Qualidade (+50 a +74)' : 'Sem registros no filtro';
+    document.getElementById('kpiAcoes').textContent = String(filtered.length);
+    document.getElementById('kpiAcoesMeta').textContent = `Ano-base ${ano} · ${tema === 'todos' ? 'todos os eixos' : THEMES[tema].label}`;
+
+    // Unit bars
+    const unitBars = document.getElementById('unitBars');
+    unitBars.textContent = '';
+    for (const u of UNITS) {
+      const rows = byYearTheme.filter((c) => c.unidade === u.id);
+      const pct = rows.length ? rows.reduce((acc, c) => acc + c.adesao, 0) / rows.length : 0;
+      const row = el('div', unidade !== 'todas' && unidade !== u.id ? 'bar-row dimmed' : 'bar-row');
+      const info = el('div', 'bar-info');
+      info.append(el('span', '', u.label), el('span', '', rows.length ? `${pct.toFixed(1)}%` : 'N/A'));
+      const track = el('div', 'bar-track');
+      const fill = el('div', 'bar-fill');
+      fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      fill.style.background = u.color;
+      track.appendChild(fill);
+      row.append(info, track);
+      unitBars.appendChild(row);
+    }
+
+    // Theme bars
+    const themeBars = document.getElementById('themeBars');
+    themeBars.textContent = '';
+    const byYearUnit = CAMPAIGNS.filter((c) => c.ano === ano && (unidade === 'todas' || c.unidade === unidade));
+    const unitTotalPart = byYearUnit.reduce((acc, c) => acc + c.participantes, 0);
+    for (const [key, meta] of Object.entries(THEMES)) {
+      const part = byYearUnit.filter((c) => c.tema === key).reduce((acc, c) => acc + c.participantes, 0);
+      const pct = unitTotalPart ? (part / unitTotalPart) * 100 : 0;
+      const row = el('div', tema !== 'todos' && tema !== key ? 'bar-row dimmed' : 'bar-row');
+      const info = el('div', 'bar-info');
+      info.append(el('span', '', meta.label), el('span', '', `${pct.toFixed(0)}% (${part})`));
+      const track = el('div', 'bar-track');
+      const fill = el('div', 'bar-fill');
+      fill.style.width = `${Math.max(0, Math.min(100, pct))}%`;
+      fill.style.background = meta.color;
+      track.appendChild(fill);
+      row.append(info, track);
+      themeBars.appendChild(row);
+    }
+
+    // Table
+    const tbody = document.getElementById('campaignsBody');
+    tbody.textContent = '';
+    document.getElementById('tableCount').textContent = `${filtered.length} campanhas exibidas`;
+    if (!filtered.length) {
+      const tr = el('tr', 'empty-row');
+      const td = el('td', '', 'Nenhuma campanha corresponde à combinação de filtros selecionada.');
+      td.colSpan = 8;
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+      return;
+    }
+
+    for (const c of filtered) {
+      const tr = el('tr');
+      const uObj = UNITS.find((u) => u.id === c.unidade);
+      const tObj = THEMES[c.tema];
+      const tdName = el('td');
+      tdName.appendChild(el('strong', '', c.nome));
+      const tdTema = el('td');
+      tdTema.appendChild(el('span', `badge-tag ${tObj.tagClass}`, tObj.label));
+      const tdStatus = el('td');
+      tdStatus.appendChild(el('span', 'badge-tag tag-done', c.status));
+      tr.append(
+        tdName,
+        el('td', '', uObj ? uObj.label.split(' & ')[0] : c.unidade),
+        tdTema,
+        el('td', '', c.participantes.toLocaleString('pt-BR')),
+        el('td', '', `${c.adesao}%`),
+        el('td', '', `+${c.enps}`),
+        el('td', '', `${c.avaliacao.toFixed(1)} / 5.0`),
+        tdStatus,
+      );
+      tbody.appendChild(tr);
+    }
+  }
+
+  let savedTheme = 'dark';
+  try { savedTheme = localStorage.getItem(THEME_KEY) || 'dark'; } catch { /* ignore */ }
+  applyTheme(savedTheme);
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    applyTheme(document.body.classList.contains('light-mode') ? 'dark' : 'light');
+  });
+  document.getElementById('anoFilter').addEventListener('change', render);
+  document.getElementById('gerenciaFilter').addEventListener('change', render);
+  document.getElementById('temaFilter').addEventListener('change', render);
+  document.getElementById('resetFilters').addEventListener('click', () => {
+    document.getElementById('anoFilter').value = '2026';
+    document.getElementById('gerenciaFilter').value = 'todas';
+    document.getElementById('temaFilter').value = 'todos';
+    render();
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>

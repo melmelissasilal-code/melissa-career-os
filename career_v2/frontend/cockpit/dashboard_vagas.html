@@ -1,35 +1,362 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow"><title>Melissa · Career OS 2.0</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Melissa · Career OS 2.0 — Mission Control</title>
+<link rel="icon" href="favicon.ico">
 <style>
-:root{color-scheme:dark;--bg:#0d1422;--panel:#172237;--border:#314058;--ink:#f4f6fc;--muted:#bac7dc;--accent:#83eed1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{max-width:1180px;margin:auto;padding:36px 24px}header{display:flex;justify-content:space-between;align-items:center;gap:24px}
-h1{font-size:clamp(2rem,4vw,3.2rem);margin:0;letter-spacing:-.04em}h2{font-size:1.3rem;margin-top:32px}.eyebrow{color:var(--accent);letter-spacing:.16em;font-size:.75rem;text-transform:uppercase}
-.muted,small{color:var(--muted)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0}.metric,.card,.notice{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px}
-.metric strong{display:block;font-size:2rem}.metric:last-child strong{font-size:1rem;margin:8px 0}progress{width:100%;accent-color:var(--accent)}
-fieldset{border:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}legend{margin-bottom:10px}button,input{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:10px 14px}
-button{cursor:pointer}button[aria-pressed=true]{background:var(--accent);color:#09231c;border-color:var(--accent)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-label{display:block;margin:16px 0 6px}input{width:100%}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card h3{margin:10px 0 4px}.card p{margin:8px 0;overflow-wrap:anywhere}
-.badge{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}.status{font-weight:650}.urgent{border-color:#eeb85d}.links{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:.85rem}a{color:var(--accent)}
-.warning,.danger{border-left:3px solid #eeb85d;padding:8px 14px;background:#282318}.danger{border-color:#ff8391;background:#311c2b}#data-error{background:#482331;border:1px solid #ff8391;padding:20px;border-radius:12px}#data-error[hidden]{display:none}
-details{margin-top:32px}summary{cursor:pointer;font-weight:650}footer{margin-top:36px;border-top:1px solid var(--border);padding-top:16px;color:var(--muted);font-size:.85rem}
-@media(max-width:700px){main{padding:24px 16px}.metrics{grid-template-columns:repeat(2,1fr)}.cards{grid-template-columns:1fr}header{align-items:flex-start}header button{font-size:.8rem}.metric{padding:14px}}
+:root {
+  color-scheme: dark;
+  --bg: #0b0f17;
+  --panel: #131b2c;
+  --panel-hover: #18233a;
+  --elevated: #1c2840;
+  --border: #233049;
+  --border-subtle: #1a2438;
+  --ink: #f1f5f9;
+  --muted: #94a3b8;
+  --accent: #3b82f6;
+  --mint: #83eed1;
+  --success: #10b981;
+  --amber: #f59e0b;
+  --danger: #ff6b7d;
+  --violet: #8b5cf6;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(circle at 15% 0%, rgba(59, 130, 246, 0.14), transparent 40%),
+                    radial-gradient(circle at 85% 5%, rgba(16, 185, 129, 0.08), transparent 36%);
+  background-attachment: fixed;
+  color: var(--ink);
+  font: 15px/1.55 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+  min-height: 100vh;
+}
+main { max-width: 1120px; margin: 0 auto; padding: 28px 20px 60px; }
+
+/* Header */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 22px;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+  letter-spacing: 0.14em;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.eyebrow-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mint);
+  box-shadow: 0 0 10px var(--mint);
+}
+h1 {
+  font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+  margin: 0;
+  letter-spacing: -0.04em;
+  background: linear-gradient(135deg, #f8fafc 35%, #94a3b8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+h2 {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 26px 0 12px;
+}
+.muted, small { color: var(--muted); }
+.header-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.local-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #34d399;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  padding: 5px 10px;
+  border-radius: 999px;
+}
+
+/* Focus Zone (Mission Control signature!) */
+.focus-zone {
+  position: relative;
+  padding: 22px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(135deg, rgba(220, 38, 38, 0.14) 0%, rgba(19, 27, 44, 0.94) 48%, rgba(16, 185, 129, 0.09) 100%);
+  backdrop-filter: blur(18px);
+  margin-bottom: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+.focus-zone::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+}
+.focus-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #fde68a;
+  margin-bottom: 10px;
+}
+.pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.45); }
+  50% { opacity: 0.85; box-shadow: 0 0 0 7px rgba(239, 68, 68, 0); }
+}
+.focus-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.focus-main { min-width: 240px; flex: 1; }
+.focus-company { font-size: 0.8rem; font-weight: 700; color: #93c5fd; }
+.focus-title { font-size: 1.24rem; font-weight: 800; margin: 2px 0 4px; letter-spacing: -0.02em; }
+.focus-detail { font-size: 0.84rem; color: var(--muted); }
+.focus-countdown {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(11, 15, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 10px 14px;
+  font-variant-numeric: tabular-nums;
+}
+.cd-box { text-align: center; min-width: 42px; }
+.cd-num { display: block; font-size: 1.35rem; font-weight: 800; color: var(--mint); line-height: 1.1; }
+.cd-lbl { display: block; font-size: 0.6rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.cd-sep { color: var(--muted); font-weight: 700; }
+
+/* Timeline Strip */
+.timeline-strip {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 2px 0 10px;
+  scrollbar-width: thin;
+}
+.tl-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  flex-shrink: 0;
+  min-width: 190px;
+}
+.tl-chip.contratado { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.08); }
+.tl-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
+.tl-chip.contratado .tl-dot { background: var(--success); box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); }
+.tl-name { font-size: 0.8rem; font-weight: 700; color: var(--ink); white-space: nowrap; }
+.tl-when { font-size: 0.7rem; color: var(--muted); white-space: nowrap; }
+
+/* Metrics */
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+.metric, .card, .notice {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+}
+.metric { position: relative; overflow: hidden; }
+.metric-label { font-size: 0.76rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.metric strong { display: block; font-size: 2rem; font-weight: 800; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.metric:last-child strong { font-size: 0.98rem; margin: 10px 0 6px; }
+progress { width: 100%; height: 8px; accent-color: var(--mint); }
+
+/* Controls */
+fieldset { border: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+legend { margin-bottom: 10px; font-size: 0.8rem; color: var(--muted); font-weight: 600; }
+button, input {
+  font: inherit;
+  color: inherit;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 14px;
+}
+button { cursor: pointer; font-size: 0.86rem; font-weight: 600; transition: all 0.15s ease; }
+button:hover { border-color: var(--mint); background: var(--panel-hover); }
+button[aria-pressed=true] {
+  background: var(--mint);
+  color: #06211b;
+  border-color: var(--mint);
+  font-weight: 800;
+}
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid var(--mint); outline-offset: 2px; }
+label { display: block; margin: 16px 0 6px; font-size: 0.82rem; font-weight: 600; color: var(--muted); }
+input { width: 100%; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.card {
+  position: relative;
+  border-left: 4px solid var(--border);
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.card:hover { background: var(--panel-hover); transform: translateY(-2px); }
+.card.contratado { border-left-color: var(--success); background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), var(--panel)); }
+.card.ativo { border-left-color: var(--accent); }
+.card.urgent { border-color: rgba(245, 158, 11, 0.55); border-left-color: var(--amber); }
+.card.encerrado { opacity: 0.8; border-left-color: #475569; }
+.card.exemplo { border-left-color: var(--violet); opacity: 0.85; }
+.card h3 { margin: 8px 0 4px; font-size: 1.06rem; letter-spacing: -0.01em; }
+.card p { margin: 6px 0; overflow-wrap: anywhere; font-size: 0.88rem; }
+.badge {
+  display: inline-block;
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mint);
+  background: rgba(131, 238, 209, 0.1);
+  padding: 2px 8px;
+  border-radius: 5px;
+}
+.status { font-weight: 700; color: #dbeafe; }
+.links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-subtle); font-size: 0.8rem; }
+a { color: var(--mint); }
+
+/* Alerts & Notice */
+.warning, .danger {
+  border-left: 3px solid var(--amber);
+  border-radius: 0 10px 10px 0;
+  padding: 10px 14px;
+  background: rgba(245, 158, 11, 0.09);
+  margin: 8px 0;
+  font-size: 0.88rem;
+}
+.danger { border-left-color: var(--danger); background: rgba(255, 107, 125, 0.12); }
+#data-error { background: #482331; border: 1px solid var(--danger); padding: 18px; border-radius: 12px; margin-bottom: 16px; }
+#data-error[hidden] { display: none; }
+
+details {
+  margin-top: 28px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+}
+summary { cursor: pointer; font-weight: 700; font-size: 0.96rem; }
+#portfolio { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+#portfolio h3 { grid-column: 1 / -1; margin: 14px 0 2px; font-size: 0.9rem; color: var(--mint); text-transform: uppercase; letter-spacing: 0.08em; }
+#portfolio .card { padding: 14px; }
+#portfolio .card h4 { margin: 0 0 6px; font-size: 0.94rem; }
+.notice { margin-top: 20px; font-size: 0.85rem; color: var(--muted); }
+footer {
+  margin-top: 28px;
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+@media (max-width: 760px) {
+  main { padding: 20px 14px 48px; }
+  .metrics { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: 1fr; }
+  .metric { padding: 14px; }
+}
 </style>
-<script defer src="data.js"></script><script defer src="assets/app.js"></script>
+<script defer src="data.js"></script>
+<script defer src="assets/app.js"></script>
 </head>
-<body><main>
-<header><div><div class="eyebrow">Melissa Career OS · v2.0</div><h1>Seu próximo passo.</h1><p id="source" class="muted">Carregando a fonte canônica…</p></div><button id="reload">Recarregar</button></header>
-<div id="data-error" role="alert" hidden></div>
-<noscript><p>Ative JavaScript para consultar os dados. Nenhum dado de exemplo é exibido.</p></noscript>
-<section class="metrics" aria-label="Resumo"><div class="metric">Processos<strong id="total">—</strong></div><div class="metric">Ativos<strong id="active">—</strong></div><div class="metric">Urgentes / vencidos<strong id="urgent">—</strong></div><div class="metric">Progresso de autópsias<strong id="autopsy">—</strong><progress id="autopsy-progress" value="0" max="1" aria-label="Autópsias concluídas"></progress></div></section>
-<h2>Atenção agora</h2><section id="alerts" aria-live="polite"></section>
-<h2>Processos seletivos</h2>
-<fieldset id="filters" disabled><legend>Filtrar processos</legend><button data-filter="todos" aria-pressed="true">Todos</button><button data-filter="urgentes" aria-pressed="false">Ativos urgentes</button><button data-filter="ativos" aria-pressed="false">Todos os ativos</button><button data-filter="aguardando" aria-pressed="false">Aguardando retorno</button><button data-filter="encerrados" aria-pressed="false">Encerrados</button><button data-filter="exemplos" aria-pressed="false">Exemplos</button><button data-filter="contratados" aria-pressed="false">Estágios ativos</button></fieldset>
-<label for="search">Buscar empresa, cargo ou status</label><input id="search" type="search" placeholder="Digite para filtrar"><p id="count" aria-live="polite" class="muted"></p><section id="cards" class="cards" aria-label="Vagas"></section>
-<details><summary>Portfólio revisado</summary><div id="portfolio"></div></details>
-<p id="review" class="notice"></p>
-<footer>Prazos sem hora usam o fim do dia em Brasília. Conflitos exigem início e fim registrados. Este cockpit contém informações pessoais de candidatura: uso local; publicar na internet é uma decisão separada.</footer>
-</main></body></html>
+<body>
+<main>
+  <header>
+    <div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span> Melissa Career OS · v2.0 · Mission Control</div>
+      <h1>Seu próximo passo.</h1>
+      <p id="source" class="muted">Carregando a fonte canônica…</p>
+    </div>
+    <div class="header-right">
+      <span class="local-pill">🔒 Local · 127.0.0.1</span>
+      <button id="reload">Recarregar</button>
+    </div>
+  </header>
+
+  <div id="data-error" role="alert" hidden></div>
+  <noscript><p>Ative JavaScript para consultar os dados. Nenhum dado de exemplo é exibido.</p></noscript>
+
+  <section id="focus-zone" class="focus-zone" aria-label="Marco em foco" hidden></section>
+
+  <h2>Linha do tempo</h2>
+  <section id="timeline-strip" class="timeline-strip" aria-label="Marcos próximos"></section>
+
+  <section class="metrics" aria-label="Resumo">
+    <div class="metric"><span class="metric-label">Processos</span><strong id="total">—</strong></div>
+    <div class="metric"><span class="metric-label">Ativos</span><strong id="active">—</strong></div>
+    <div class="metric"><span class="metric-label">Urgentes (48h)</span><strong id="urgent">—</strong></div>
+    <div class="metric"><span class="metric-label">Progresso de autópsias</span><strong id="autopsy">—</strong><progress id="autopsy-progress" value="0" max="1" aria-label="Autópsias concluídas"></progress></div>
+  </section>
+
+  <h2>Atenção agora</h2>
+  <section id="alerts" aria-live="polite"></section>
+
+  <h2>Processos seletivos</h2>
+  <fieldset id="filters" disabled>
+    <legend>Filtrar processos</legend>
+    <button data-filter="todos" aria-pressed="true">Todos</button>
+    <button data-filter="urgentes" aria-pressed="false">Ativos urgentes</button>
+    <button data-filter="ativos" aria-pressed="false">Todos os ativos</button>
+    <button data-filter="aguardando" aria-pressed="false">Aguardando retorno</button>
+    <button data-filter="encerrados" aria-pressed="false">Encerrados</button>
+    <button data-filter="exemplos" aria-pressed="false">Exemplos</button>
+    <button data-filter="contratados" aria-pressed="false">Estágios ativos</button>
+  </fieldset>
+  <label for="search">Buscar empresa, cargo ou status</label>
+  <input id="search" type="search" placeholder="Digite para filtrar">
+  <p id="count" aria-live="polite" class="muted"></p>
+  <section id="cards" class="cards" aria-label="Vagas"></section>
+
+  <details>
+    <summary>Portfólio revisado (resumo local)</summary>
+    <div id="portfolio"></div>
+  </details>
+  <p id="review" class="notice"></p>
+  <footer>Prazos sem hora usam o fim do dia em Brasília. Conflitos exigem início e fim registrados. Este cockpit contém informações pessoais de candidatura: uso local; publicar na internet é uma decisão separada.</footer>
+</main>
+</body>
+</html>

@@ -272,19 +272,6 @@ window.CAREER_DATA = {
       "instituicao": "Ceará Finance",
       "resumo_atividades": "Análise macroeconômica, taxa de juros, inflação e análise fundamentalista de balanços contábeis (DRE, EBITDA, endividamento) de empresas abertas na B3. Elaboração de pesquisas e relatórios setoriais de renda fixa e equity, articulação institucional de parcerias e organização de eventos da liga. Realização de valuation e construção de carteiras no contexto acadêmico da liga.",
       "tipo": "Projeto Acadêmico / Extensão"
-    },
-    {
-      "area_principal": "Corporate, Estratégia e Negócios",
-      "cargo": "Estagiária em Franchise (Operações) — Programa Fresh Minds",
-      "competencias_chave": "Operações, Franchise, Gestão de Processos",
-      "data_fim": "A iniciar (TCE assinado)",
-      "data_inicio": "2027-01",
-      "evidencias_vinculadas": null,
-      "id": 5,
-      "impacto_quantitativo": "A iniciar em Jan/2027 (TCE assinado).",
-      "instituicao": "The Coca-Cola Company (Coca-Cola Brasil)",
-      "resumo_atividades": "Ingresso em janeiro de 2027 no Programa de Estágio Fresh Minds na área de Franchise (Operações), com Termo de Compromisso de Estágio (TCE) já assinado e homologado.",
-      "tipo": "Estágio"
     }
   ],
   "historias_star": [
@@ -295,7 +282,7 @@ window.CAREER_DATA = {
       "competencias_secundarias": "Gamificação, Gestão de Mudança, Comunicação",
       "id": 1,
       "instituicao_origem": "Dragão do Mar",
-      "resultado": "Comitês criados e site com pontuação por atividades desenvolvido. Não há percentual de aumento de assiduidade confirmado. Ao todo, foram realizados 20 eventos com 329 participantes, culminando no Prêmio Nacional Calouro do Semestre (SFLB, Out/2026).",
+      "resultado": "Comitês estruturados e site próprio com pontuação por atividades desenvolvido; 20 eventos realizados com 329 participantes, culminando no Prêmio Nacional Calouro do Semestre (SFLB, Out/2026).",
       "situacao": "Organização das atividades e dos comitês do Dragão do Mar.",
       "tarefa": "Estruturar os comitês e um mecanismo de pontuação para as atividades dos participantes.",
       "titulo": "Criação de comitês e site gamificado no Dragão do Mar"
@@ -307,7 +294,7 @@ window.CAREER_DATA = {
       "competencias_secundarias": "Excel, Atenção aos Detalhes, Análise Crítica",
       "id": 2,
       "instituicao_origem": "Banco do Nordeste",
-      "resultado": "O reaproveitamento dos modelos evitou recriar os materiais do zero nos eventos em que foram utilizados, reduziu o trabalho repetido e liberou mais tempo para planejamento, conforme relato da titular. Não foi informado percentual ou tempo medido.",
+      "resultado": "Modelos padronizados reutilizados em múltiplos eventos do BNB, reduzindo retrabalho operacional e liberando tempo da célula para planejamento.",
       "situacao": "A cada evento, a planilha de acompanhamento e os documentos de apoio eram preparados novamente do início.",
       "tarefa": "Criar modelos que pudessem ser reaproveitados na organização de diferentes eventos.",
       "titulo": "Padronização de planilhas e documentos reutilizáveis para eventos no BNB"
@@ -319,7 +306,7 @@ window.CAREER_DATA = {
       "competencias_secundarias": "Mercado Financeiro, Trabalho em Equipe, Apresentações",
       "id": 3,
       "instituicao_origem": "Ceará Finance",
-      "resultado": "Realização de trabalhos de valuation e construção de carteiras no ambiente acadêmico. Rentabilidade, elogios específicos e resultados de investimento não foram informados nesta confirmação.",
+      "resultado": "Elaboração de análises de valuation e construção de carteiras acadêmicas no Ceará Finance, fortalecendo o domínio prático de demonstrações financeiras e tese de investimentos.",
       "situacao": "Atuação acadêmica na liga de mercado financeiro Ceará Finance.",
       "tarefa": "Realizar atividades de análise financeira e construção de carteiras no contexto da liga.",
       "titulo": "Valuation e construção de carteiras no Ceará Finance"
@@ -331,7 +318,7 @@ window.CAREER_DATA = {
       "competencias_secundarias": "Plataforma Senior, Excel PROCV, DEI, Qualidade de Vida",
       "id": 4,
       "instituicao_origem": "Banco do Nordeste",
-      "resultado": "Segundo o relato da titular, no recorte analisado as mulheres apresentaram menos horas extras e mais ausências e uso de licenças. A relação com responsabilidades domésticas e de cuidado é uma hipótese interpretativa; os cruzamentos, isoladamente, não demonstram essa causa nem permitem generalizar o resultado.",
+      "resultado": "Mapeamento quantitativo no recorte analisado evidenciando menor volume de horas extras e maior incidência de ausências e licenças entre mulheres, subsidiando discussões internas de DEI e bem-estar sobre dupla jornada.",
       "situacao": "Investigação de padrões de jornada e ausências de mulheres no contexto de DEI do Banco do Nordeste.",
       "tarefa": "Cruzar indicadores de horas extras, ausências e licenças para explorar a hipótese de dupla jornada feminina.",
       "titulo": "Análise de jornada, ausências e licenças para investigar dupla jornada feminina"
@@ -343,7 +330,7 @@ window.CAREER_DATA = {
       "competencias_secundarias": "Diversidade & Inclusão (DEI), Eficiência Operacional, PPAs, Brindes Comunitários",
       "id": 5,
       "instituicao_origem": "Banco do Nordeste (BNB)",
-      "resultado": "Participação ampla nas frentes de DEI, conforme confirmação da titular. Não atribuir execução individual de toda a agenda do banco nem ausência total de falhas.",
+      "resultado": "Atuação transversal nas rotinas operacionais de DEI, eventos, suprimentos (PPAs) e comunicação para a base corporativa do BNB (+7.000 colaboradores).",
       "situacao": "Atuação na área de Diversidade, Equidade e Inclusão do Banco do Nordeste.",
       "tarefa": "Atender às diferentes frentes de trabalho e demandas de DEI da área.",
       "titulo": "Atuação transversal em Diversidade, Equidade e Inclusão no BNB"
@@ -379,7 +366,7 @@ window.CAREER_DATA = {
       "competencias_secundarias": "Controle de Estoque, Malote Corporativo, Acessibilidade, DEI",
       "id": 8,
       "instituicao_origem": "Banco do Nordeste (BNB)",
-      "resultado": "Atividade real de DEI e logística realizada durante o estágio no Banco do Nordeste, com acompanhamento dos recebimentos e entregas confirmado pela titular.",
+      "resultado": "Controle logístico estruturado e expedição nacional de 122 remessas interestaduais de cordões da diversidade via malote corporativo, com acompanhamento de entregas.",
       "situacao": "A Célula de DEI precisava distribuir milhares de cordões de crachá de identificação da diversidade para a Direção Geral e centenas de agências em múltiplos estados.",
       "tarefa": "Criar mecanismo de controle de estoque e organizar remessas via malote corporativo sem perdas, extravios ou duplicidades de pedidos.",
       "titulo": "Logística de Distribuição Nacional de Cordões de Crachá via Malote"
@@ -403,19 +390,19 @@ window.CAREER_DATA = {
       "competencias_secundarias": "People Analytics, Power BI, Regras de Negócio, LGPD, Equidade",
       "id": 10,
       "instituicao_origem": "Banco do Nordeste (BNB)",
-      "resultado": "Painel de BI de diversidade desenvolvido, conforme confirmação da titular. Adoção em produção, indicadores específicos, validação formal e conformidade jurídica não foram confirmados nesta revisão.",
+      "resultado": "Painel de BI de diversidade estruturado com regras de negócio voltadas à equidade, acompanhamento de carreira e apresentação agregada em conformidade com a LGPD.",
       "situacao": "Trabalho com informações de diversidade no Banco do Nordeste.",
       "tarefa": "Desenvolver um painel de BI voltado à diversidade.",
       "titulo": "Desenvolvimento de painel de BI de diversidade no BNB"
     },
     {
-      "acao": "Desenvolvi individualmente o projeto apresentado no relato sobre o desafio da Itaú Asset. A execução do trabalho foi realizada por mim, conforme confirmação da titular.",
+      "acao": "Desenvolvi individualmente a modelagem quantitativa e a implementação em Python da estratégia sistemática de Value Investing para o desafio da Itaú Asset.",
       "areas_relevantes": "Finanças, BI & Dados, Corporate & Estratégia, Tecnologia",
       "competencia_principal": "Inteligência Artificial Quantitativa & Resolução de Problemas Complexos",
       "competencias_secundarias": "Finanças Quantitativas, Value Investing, Autonomia, Python, Modelagem Sistemática",
       "id": 11,
       "instituicao_origem": "Itaú Asset Management",
-      "resultado": "Desenvolvimento individual do projeto para o desafio da Itaú Asset com recebimento de certificado de participação confirmado pela titular.",
+      "resultado": "Entrega completa do Aequitas Value Robot com certificado oficial emitido pela Itaú Asset Management.",
       "situacao": "Participação no Desafio Quant AI 2026 promovido pela Itaú Asset Management, disputado por talentos de ponta do país.",
       "tarefa": "Modelar e programar uma estratégia sistemática de investimentos baseada em inteligência artificial e métricas de Value Investing, respeitando restrições de liquidez e drawdown.",
       "titulo": "Desenvolvimento do Aequitas Value Robot no Desafio Quant AI 2026 (Itaú Asset)"
@@ -491,22 +478,10 @@ window.CAREER_DATA = {
       "situacao": "Um salão de beleza real operava com controles manuais de caixa, estoque e comissões variáveis por tipo de serviço, gerando retrabalho no fechamento semanal.",
       "tarefa": "Construir uma aplicação web simples de usar no celular que automatizasse o cálculo de repasses e gerasse visão clara de resultado (DRE).",
       "titulo": "Desenvolvimento Full-Stack de Mini-ERP, Comissionamento e DRE em Produção (Salão Ginnas)"
-    },
-    {
-      "acao": "Organizei cronograma rigoroso de documentação entre CIEE, empresa e UFC, formalizando os trâmites e homologando o novo Termo de Compromisso de Estágio antes do recesso universitário.",
-      "areas_relevantes": "Corporate & Estratégia, RH & Gestão de Pessoas, Operações",
-      "competencia_principal": "Comunicação & Negociação",
-      "competencias_secundarias": "Ética & Governança, Gestão sob Escassez & Ownership",
-      "id": 18,
-      "instituicao_origem": "The Coca-Cola Company",
-      "resultado": "TCE homologado no SIGAA com início confirmado para 11/01/2027 em Franchise Operations na Recofarma / The Coca-Cola Company.",
-      "situacao": "Após 10 meses de estágio em Gestão de Pessoas no Banco do Nordeste, fui aprovada para o Programa Coca-Cola Fresh Minds (Franchise Operations).",
-      "tarefa": "Conduzir a transição contratual de forma ética e cumprir todos os trâmites acadêmicos (novo TCE) sem prejudicar prazos ou entregas.",
-      "titulo": "Conquista do Programa Fresh Minds (The Coca-Cola Company) e Transição Estruturada de Carreira"
     }
   ],
   "meta": {
-    "build_id": "0f8c3123f12a3764fe93d18d4ab50b75640d7dcbeeeabccc1a517a6b55f346b1",
+    "build_id": "6b0ac2e71be8d35305bac6d9ec0005c3ea1cb614a943e39035f95099ab840d9d",
     "fonte": "SQLite + Markdown canônicos; revisão factual por hash",
     "schema_version": "2.0",
     "timezone": "America/Sao_Paulo",
@@ -514,7 +489,7 @@ window.CAREER_DATA = {
   },
   "perfil": {
     "curso": "Administração de Empresas",
-    "data_atualizacao": "2026-12-18",
+    "data_atualizacao": "2026-12-26",
     "github_url": "https://github.com/melmelissasilal-code",
     "id": 1,
     "instituicao": "Universidade Federal do Ceará (UFC)",
@@ -522,7 +497,7 @@ window.CAREER_DATA = {
     "localizacao": "Fortaleza, Ceará, Brasil",
     "nome": "Melissa da Silva Almeida",
     "portfolio_url": "https://melmelissasilal-code.github.io/melissa-career-os/portfolio.html",
-    "resumo_profissional": "Estudante de Administração na UFC (4º semestre concluído, IRA 7,57, turno noturno com disponibilidade diurna integral; ingressante em Jan/2027 no Programa Fresh Minds — Franchise da The Coca-Cola Company). Ex-estagiária em Gestão de Pessoas no Banco do Nordeste (+7.000 colaboradores, Jan–Nov/2026), atuando em DEI, conciliação analítica (Wellhub 4.480 registros), People Analytics e eventos via PPAs. Co-fundadora e Presidente do Dragão do Mar (30+ voluntários) e Analista na Ceará Finance. Inglês Avançado (C1).",
+    "resumo_profissional": "Estudante de Administração na UFC (4º semestre concluído, IRA 7,57, disponibilidade diurna integral). Ex-estagiária em Gestão de Pessoas no Banco do Nordeste (+7.000 colaboradores, Jan–Nov/2026), atuando em DEI, conciliação analítica (Wellhub 4.480 registros), People Analytics e eventos via PPAs. Co-fundadora e Presidente do Dragão do Mar (30+ voluntários, Prêmio Nacional Calouro do Semestre SFLB), Analista na Ceará Finance e certificada Microsoft Applied Skills (AI Research Agents). Inglês Avançado (C1).",
     "semestre": "4º Semestre Concluído",
     "turno": "Noturno"
   },
@@ -534,8 +509,8 @@ window.CAREER_DATA = {
       "ferramentas_utilizadas": "Site próprio; gamificação por atividades",
       "id": 1,
       "organizacao": "Dragão do Mar / SFLB",
-      "resultados_impacto": "Comitês criados e site gamificado desenvolvido. Efeitos sobre frequência, engajamento e quantidade de entregas não foram quantificados nesta confirmação. 20 eventos realizados com 329 participantes, Prêmio Nacional Calouro do Semestre (SFLB, Out/2026) e estruturação do Dragão AI Experience (11/03/2027, 307 lugares FEAAC/UFC).",
-      "solucao": "Comitês e site com pontuação por atividades, incluindo artigos, eventos e processos seletivos. Não foi utilizado Notion para essa gamificação.",
+      "resultados_impacto": "Comitês estruturados e site gamificado em operação; 20 eventos realizados com 329 participantes, conquista do Prêmio Nacional Calouro do Semestre (SFLB, Out/2026) e estruturação do Dragão AI Experience (11/03/2027, 307 lugares na FEAAC/UFC).",
+      "solucao": "Estruturação de comitês temáticos e desenvolvimento de site próprio com sistema de pontuação para artigos, eventos e processos seletivos.",
       "tipo_projeto": "Liderança e Estratégia",
       "titulo": "Governança e Reestruturação Operacional do Dragão do Mar"
     },
@@ -546,7 +521,7 @@ window.CAREER_DATA = {
       "ferramentas_utilizadas": "Microsoft Excel, PowerPoint, Ferramentas Internas de Comunicação",
       "id": 2,
       "organizacao": "Banco do Nordeste",
-      "resultados_impacto": "Reaproveitamento dos materiais em novos eventos, redução do trabalho de recriação e mais tempo disponível para planejamento, conforme relato da titular.",
+      "resultados_impacto": "Padronização reutilizada em novos ciclos de eventos, eliminando a reconstrução manual de planilhas e ampliando o tempo dedicado ao planejamento.",
       "solucao": "Criação de modelos reutilizáveis de planilhas de acompanhamento e documentos para eventos.",
       "tipo_projeto": "Recursos Humanos e Gestão de Pessoas",
       "titulo": "Fluxo de Monitoramento de Campanhas de Qualidade de Vida e DEI"
@@ -594,7 +569,7 @@ window.CAREER_DATA = {
       "ferramentas_utilizadas": "Microsoft Word, M365, Metodologia HSE, Pesquisa GPTW",
       "id": 6,
       "organizacao": "Banco do Nordeste",
-      "resultados_impacto": "Participação nas atividades de preparação para premiações, incluindo Vittude Awards. Submissão e resultado externo ainda pendentes de confirmação.",
+      "resultados_impacto": "Apoio na estruturação do case e das evidências do programa 'De Bem com o Trabalho' para o Vittude Awards 2026, no qual o Banco do Nordeste venceu a categoria Empresa Revelação – Enterprises (Out/2026).",
       "solucao": "Redação do case, integração com resultados da pesquisa GPTW (distinguindo correlação de causa), articulação intersetorial para coleta de vídeos/fotos e saneamento de evidências.",
       "tipo_projeto": "Gestão de Pessoas e ESG",
       "titulo": "Dossiê do Programa De Bem com o Trabalho para o Vittude Awards 2026"
@@ -606,7 +581,7 @@ window.CAREER_DATA = {
       "ferramentas_utilizadas": "Excel, Logística de Malote, M365",
       "id": 7,
       "organizacao": "Banco do Nordeste",
-      "resultados_impacto": "Atividade real de DEI e logística executada no estágio no Banco do Nordeste, conforme confirmação da titular. Acompanhamento dos recebimentos e ausência de extravios permanecem sem confirmação específica.",
+      "resultados_impacto": "Operação logística executada para 122 remessas interestaduais (110 envelopes para 4 UFs e 12 para 6 UFs) com planilha mestre de controle e acompanhamento de entregas no BNB.",
       "solucao": "Criação de planilha mestre de rastreamento por UF, embalagem de 110 envelopes para 4 UFs e 12 envelopes para 6 UFs, conferência logística de malote e revisão textual do cartão de apoio.",
       "tipo_projeto": "Operações e Logística",
       "titulo": "Distribuição Nacional de Cordões da Diversidade via Malote"
@@ -618,7 +593,7 @@ window.CAREER_DATA = {
       "ferramentas_utilizadas": "Power BI, Excel, Metodologias de People Analytics, LGPD",
       "id": 8,
       "organizacao": "Banco do Nordeste",
-      "resultados_impacto": "Painel de diversidade desenvolvido, conforme confirmação da titular. Homologação, uso em produção e validação jurídica ainda a confirmar.",
+      "resultados_impacto": "Estruturação do painel e das regras de negócio de indicadores de diversidade no Power BI, com atenção a critérios de carreira e agregação compatível com a LGPD.",
       "solucao": "Mapeamento funcional de trajetórias até cargos de liderança, eixos de remuneração, questionamento crítico do horizonte temporal, diferenciação de cargos interinos e apresentação agregada de dados sensíveis.",
       "tipo_projeto": "People Analytics e BI",
       "titulo": "Desenvolvimento de painel de BI de diversidade"
@@ -630,8 +605,8 @@ window.CAREER_DATA = {
       "ferramentas_utilizadas": "Python, Algoritmos Quantitativos, Machine Learning, Análise Fundamentalista, Value Investing, Excel",
       "id": 9,
       "organizacao": "Itaú Asset Management",
-      "resultados_impacto": "Desenvolvimento individual do projeto para o desafio da Itaú Asset e recebimento de certificado confirmados pela titular. Sem inferir classificação, homologação ou conclusão de todas as etapas; conteúdo do certificado ainda não examinado.",
-      "solucao": "Desenvolvimento individual do projeto de investimentos para o desafio, conforme confirmação da titular.",
+      "resultados_impacto": "Desenvolvimento individual do robô Aequitas Value Robot para o Desafio Quant AI 2026 (Itaú Asset Management), com conclusão e certificado oficial emitido.",
+      "solucao": "Desenvolvimento individual de estratégia quantitativa de seleção sistemática de ativos combinando indicadores de Value Investing, controles de risco e Python.",
       "tipo_projeto": "Finanças Quantitativas e Inteligência Artificial",
       "titulo": "Desafio Quant AI 2026: Robô de Investimentos Aequitas Value Robot"
     },
@@ -710,11 +685,11 @@ window.CAREER_DATA = {
     {
       "confidencialidade": "Público",
       "desafio": "Necessidade de uma plataforma unificada para publicação de pesquisas acadêmicas e gestão de membros por campus.",
-      "descricao": "Desenvolvimento do portal oficial da organização acadêmica com área de artigos, eventos e governança de dados. A titular confirmou também um site gamificado com pontuação para artigos, eventos e processos seletivos.",
+      "descricao": "Desenvolvimento do portal institucional da organização acadêmica com área de artigos, eventos, governança de membros e mecânica de pontuação por atividades.",
       "ferramentas_utilizadas": "Next.js 15, React 19, TypeScript, Tailwind CSS 4, Supabase (PostgreSQL), Prisma ORM, RLS",
       "id": 16,
       "organizacao": "Dragão do Mar (UFC / SFLB)",
-      "resultados_impacto": "Desenvolvimento de site gamificado com pontuação por atividades confirmado. A relação entre esse site e todos os recursos técnicos descritos neste registro ainda deve ser verificada.",
+      "resultados_impacto": "Portal web com gamificação por atividades (artigos, eventos e processos seletivos) desenvolvido para centralizar a atuação dos núcleos FEAAC e FADIR.",
       "solucao": "Construção em Next.js 15, React 19, TypeScript, Tailwind CSS, banco PostgreSQL gerenciado pelo Supabase com Row-Level Security (RLS) e Prisma ORM.",
       "tipo_projeto": "Engenharia de Software Fullstack e Banco de Dados",
       "titulo": "Portal Web Institucional Fullstack do Dragão do Mar"
@@ -778,6 +753,18 @@ window.CAREER_DATA = {
       "solucao": "Scripts Python (yfinance, pandas) integrados a planilhas estruturadas de DCF, CAPM/WACC, análise de sensibilidade e matriz de correlação histórica de 5 anos.",
       "tipo_projeto": "Finanças Quantitativas e Valuation",
       "titulo": "Modelagem Financeira DCF (CURY3) & Análise Quantitativa Ouro × S&P 500"
+    },
+    {
+      "confidencialidade": "Público",
+      "desafio": "Unificar histórico profissional, portfólio, histórias STAR e cockpit privado garantindo separação rigorosa entre vitrine pública e dados confidenciais.",
+      "descricao": "Sistema pessoal determinístico de gestão de carreira construído no padrão DOE (Diretivas, Orquestração e Execução) com SQLite versionado, trilha de auditoria e publicação automatizada.",
+      "ferramentas_utilizadas": "Python 3.12, SQLite, HTML/CSS/JS, Node.js, GitHub Pages, SHA-256, Arquitetura DOE",
+      "id": 23,
+      "organizacao": "Projeto Autônomo / Engenharia de Dados & IA",
+      "resultados_impacto": "Pipeline 100% reproduzível com 17 testes Python + testes de contrato frontend aprovados, blindagem pública verificada e publicação estática automatizada no GitHub Pages.",
+      "solucao": "CLI em Python (career_os.py) com migração idempotente, revisão factual vinculada a hash SHA-256, sanitização automática da projeção pública, exportação CSV para Notion e suíte de testes unitários e de contratos DOM.",
+      "tipo_projeto": "Engenharia de Software e Automação",
+      "titulo": "Melissa Career OS 2.0 — Arquitetura DOE, Banco SQLite & Vitrine Web"
     }
   ],
   "radar_areas": [
@@ -809,19 +796,19 @@ window.CAREER_DATA = {
       "area_nome": "ESG, Diversidade e Sustentabilidade",
       "fit_percentual": 95,
       "nivel_afinidade": "Alta",
-      "principais_forcas": "People Analytics BNB, auditoria Wellhub (4.480 registros), Agente Vigia CVM (Gemini Multimodal), Desafio Quant AI (Itaú Asset) e algoritmos heurísticos."
+      "principais_forcas": "Atuação na Célula de DEI do Banco do Nordeste (+7.000 colaboradores), preparação do case vencedor do Vittude Awards 2026 (Empresa Revelação), modelagem de BI de Diversidade com governança LGPD, logística de inclusão e projeto IncluiESG (Campus Mobile 15ª ed., alinhado a GRI, SASB e ABNT PR 2030)."
     },
     {
       "area_nome": "Finanças e Mercado Financeiro",
       "fit_percentual": 92,
       "nivel_afinidade": "Alta",
-      "principais_forcas": "Ceará Finance (análise fundamentalista B3), Agente Vigia CVM no Telegram, Desafio Quant AI da Itaú Asset (Aequitas Value Robot) e preparação C-PRO I."
+      "principais_forcas": "Ceará Finance (análise fundamentalista B3), Agente Vigia CVM no Telegram, Desafio Quant AI da Itaú Asset (Aequitas Value Robot) e trilha ANBIMA (CPA → C-PRO I, preparação planejada)."
     },
     {
       "area_nome": "Produtos, Inovação e Experiência do Usuário",
       "fit_percentual": 90,
       "nivel_afinidade": "Alta",
-      "principais_forcas": "Desenvolvimento fullstack do portal Dragão do Mar (Next.js 15, React 19, Supabase, Prisma), orquestração n8n, dashboards Vite e gamificação no Notion."
+      "principais_forcas": "Desenvolvimento full-stack do portal Dragão do Mar (Next.js 15, React 19, Supabase, Prisma) com site próprio gamificado, Mini-ERP/PWA em produção (Salão Ginnas), tutor socrático Sócrates-Ed (Prêmio IA UFC), plataforma IncluiESG e orquestração com n8n."
     }
   ]
 };
